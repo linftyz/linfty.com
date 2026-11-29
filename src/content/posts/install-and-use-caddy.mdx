@@ -1,0 +1,255 @@
+---
+title: "在服务器上安装使用 Caddy"
+date: 2026-11-29
+category: "experiments"
+tags: ["caddy", "dozzle", "docker", "self-hosted"]
+description: "在服务器上安装和使用 Caddy 的主要流程，从 Docker 安装到实际部署网站"
+cover: "/cover/cloud.webp"
+---
+
+最近在配置新的服务器，使用了 Caddy 作为反向代理，使用方法相比 Nginx 来说简单很多，功能也很强大，使用起来非常的方便。
+
+这里我主要记录下，安装和使用 Caddy 的主要流程，从 Docker 安装到实际部署网站。
+
+## 安装 Docker
+
+通常在服务器使用时，只需要安装 Docker Engine 即可，我主要也是参考官网的 [Docker Engine 的安装文档](https://docs.docker.com/engine/install) ，支持很多常用的 Linux 发行版，例如 Debian、Ubuntu、Rocky Linux 等等，这里我主要以 [Debian版本](https://docs.docker.com/engine/install/debian/) 为例。
+
+### 1. 清理旧版安装包（如果安装过的话）
+
+```sh
+sudo apt remove $(dpkg --get-selections docker.io docker-compose docker-doc docker-buildx podman-docker containerd runc | cut -f1)
+```
+
+### 2. 设置 Docker 的软件源
+
+```sh
+sudo apt update
+sudo apt install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/debian
+Suites: $(. /etc/os-release && echo "$VERSION_CODENAME")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+```
+
+### 3. 开始安装
+
+包括 docker 本体和 compose 功能：
+
+```sh
+sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+```
+
+### 4. 确认安装
+
+```sh
+sudo docker run hello-world
+```
+
+成功会显示如下信息：
+
+```sh
+# 成功会显示如下信息：
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+```
+
+### 5. 用普通用户管理 Docker
+
+默认情况下需要使用 root 权限才能管理，这是我们之前命令都需要使用 `sudo` 的原因，可以使用以下方法，直接用普通用户管理
+
+1. 创建 docker 用户组
+
+```sh
+sudo groupadd docker
+```
+
+2. 将你使用的普通用户添加到 docker 用户组
+
+```sh
+sudo usermod -aG docker $USER
+```
+
+3. 使对组的修改生效（也可以注销重新登录生效）
+
+```sh
+newgrp docker
+```
+
+正常的话，再次运行就不用加 `sudo` ，直接运行效果一样：
+
+```sh
+docker run hello-world
+```
+
+至此 Docker 已经完成安装。
+
+## 使用 Docker 部署 Caddy
+
+我是使用 docker compose 来直接部署 Caddy, 创建基础目录，`<username>` 是使用的用户：
+
+```sh
+sudo mkdir -p /opt/docker/caddy
+sudo chown -R <username>:<username> /opt/docker
+cd /opt/docker
+```
+
+Caddy 的 `compose.yml` 文件的内容，放在 `/opt/docker/caddy` ：
+
+```yaml
+services:
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./conf:/etc/caddy
+      - ./site:/srv
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
+```
+
+启动容器：
+
+```sh
+docker compose up -d
+```
+
+其他常用的命令：
+
+```sh
+# 查看 Caddy 的日志，需要在 /opt/docker/caddy 中运行
+docker compose logs
+
+# 查看容器运行状态，需要在 /opt/docker/caddy 中运行
+docker compose ps
+
+# 重新加载 Caddy，让配置文件生效
+docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+```
+
+这种情况下，Caddy 的配置文件在 `/opt/docker/caddy/conf/Caddyfile` ，要代理新网站就需要修改这个配置文件，接下来我们用一个具体的示例来看看具体使用方式。
+
+## 安装 Dozzle
+
+[Dozzle](https://dozzle.dev/) 是一个开源的 Docker 日志查看器，可以看到容器中的日志，每个容器的资源占用、运行时间等等，就是一个很轻量的小工具，我们以它为示例。
+
+首先同样，创建目录添加 Dozzle 的 `/opt/docker/dozzle/compose.yml` 文件，内容：
+
+```yaml
+services:
+  dozzle:
+    image: amir20/dozzle:latest
+    container_name: dozzle
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/data
+    environment:
+      # Uncomment to enable container actions (stop, start, restart). See https://dozzle.dev/guide/actions
+      # - DOZZLE_ENABLE_ACTIONS=true
+      #
+      # Uncomment to allow access to container shells. See https://dozzle.dev/guide/shell
+      # - DOZZLE_ENABLE_SHELL=true
+      #
+      # Uncomment to enable authentication. See https://dozzle.dev/guide/authentication
+      - DOZZLE_AUTH_PROVIDER=simple
+      #
+      # Label this Dozzle instance (shown in the header and multi-host menu). See https://dozzle.dev/guide/hostname
+      # - DOZZLE_HOSTNAME=my-server
+      #
+      # Connect to one or more remote agents to monitor other Docker hosts. See https://dozzle.dev/guide/agent
+      # - DOZZLE_REMOTE_AGENT=192.168.1.10:7007,192.168.1.11:7007
+      #
+      # Only show containers matching a filter. See https://dozzle.dev/guide/filters
+      # - DOZZLE_FILTER=label=com.example.app
+    networks: [caddy_default]
+
+volumes:
+  dozzle_data:
+
+networks:
+  caddy_default:
+    external: true
+```
+
+启动：
+
+```sh
+docker compose up -d
+```
+
+这其中需要注意的：
+
+1. `- DOZZLE_AUTH_PROVIDER=simple` ：这里以一个最简单的身份验证方式为例，就是用户密码登录的方式，具体的认证信息，需要放到 `/data/users.yml` 中，例如：
+   ```yml
+   users:
+     # "admin" here is username
+     admin:
+       email: me@email.net
+       name: Admin
+       # Generate with docker run -it --rm amir20/dozzle generate admin --password password --email me@email.net --name "Admin"
+       password: $2a$11$9ho4vY2LdJ/WBopFcsAS0uORC0x2vuFHQgT/yBqZyzclhHsoaIkzK
+       filter:
+       roles:
+   ```
+2. 这里是没有暴露对外的端口的，之所以这样，是不想将 docker 容器的端口暴露到外部，也算是一个小技巧，因为有一些防火墙，会自动将 docker 容器的端口给暴露出去，不太安全，那么怎么访问呢？主要是第三点。
+3. `caddy_default` ：这个是之前部署 docker 时自动创建的一个 docker network，这里相当于是将 dozzle 加到 caddy 的网络中，因此 dozzle 在 caddy 同样的网络中，因此 caddy 可以直接访问其服务，然后直接使用反向代理，就可以让外部访问。
+
+具体设置反向代理的方法，就是修改 Caddy 的配置文件 Caddyfile：
+
+```
+# 对外绑定的域名，需要先在域名管理商设置 DNS 指向服务器
+dz.sample.com {
+        # 就是 容器名:内部端口号
+        reverse_proxy dozzle:8080
+}
+```
+
+然后重新加载：
+
+```sh
+docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+```
+
+至此，dozzle 的部署也已经完成了。
+
+## 总结
+
+本文章主要就是记录下我从安装 Docker ，到部署 Caddy, 再到部署 Dozzle 应用全过程，后续也会有更多有用或者有趣的应用，我也会逐步分享出来，希望能有一些帮助。

@@ -71,5 +71,17 @@
   {
     "name": "Docker Compose",
     "slug": "docker-compose"
+  },
+  {
+    "name": "Caddy",
+    "slug": "caddy"
+  },
+  {
+    "name": "Dozzle",
+    "slug": "dozzle"
+  },
+  {
+    "name": "自托管",
+    "slug": "self-hosted"
   }
 ]
