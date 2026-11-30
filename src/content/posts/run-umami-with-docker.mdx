@@ -1,0 +1,182 @@
+---
+title: "用 Docker 和 Caddy 自建 Umami 流量分析平台"
+date: 2026-11-30
+category: "experiments"
+tags: ["caddy", "docker", "umami", "self-hosted"]
+description: "基于 Docker 和 Caddy，部署 Umami 服务。"
+cover: "/cover/net.webp"
+---
+
+在 Umami 项目的[官方仓库](https://github.com/umami-software/umami)里是这样介绍它的，简单概括：
+
+1. 开源的 Web 和产品分析平台。
+2. 隐私优先，没有 Cookie。
+3. 将流量、营销活动、行为、转换和收入的分析集中在一起。
+4. 可以完全自托管，数据都留在自己手里。
+
+简单来说，就是用来监控网站和产品的流量，找出可以提升的地方。这里基于上一篇的 Caddy 和 Docker，搭建一套自己的 Umami 服务。
+
+## 先看效果展示
+
+![Umami 的网站列表，可以看到每个网站当天和近期的访问情况](https://images.linfty.com/2026/11/umami-websites.webp)
+
+![单个网站的详情页，包含访问量、访问来源和热门页面](https://images.linfty.com/2026/11/umami-website.webp)
+
+## 开始搭建
+
+### 1. 首先创建项目目录和配置文件
+
+```sh
+mkdir /opt/docker/umami
+cd /opt/docker/umami
+touch /opt/docker/umami/compose.yml
+```
+
+然后在 compose.yml 中填写内容，用 vim 或 nano 之类的编辑器都行：
+
+```yaml
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:latest
+    container_name: umami
+    environment:
+      DATABASE_URL: postgresql://umami:db_password@db:5432/umami
+      APP_SECRET: <app_secret>
+      DISABLE_TELEMETRY: 1 # 关闭匿名遥测
+      CLIENT_IP_HEADER: x-real-ip # 从 Caddy 传来的 X-Real-IP 取访客真实 IP
+    depends_on:
+      db:
+        condition: service_healthy
+    init: true
+    restart: always
+    healthcheck:
+      test:
+        ["CMD-SHELL", "curl -f http://localhost:3000/api/heartbeat || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [caddy_default]
+
+  db:
+    image: postgres:15-alpine
+    container_name: umami-db
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: db_password
+    volumes:
+      - umami-db-data:/var/lib/postgresql/data
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks: [caddy_default]
+
+volumes:
+  umami-db-data:
+
+networks:
+  caddy_default:
+    external: true
+```
+
+其中有两处必须替换，否则服务起不来或者数据连不上：
+
+- `DATABASE_URL` 里的密码和 `POSTGRES_PASSWORD` 必须是同一个。这两处填的是同一个值，改的时候要一起改，只改一边会导致 umami 连不上数据库。
+- `APP_SECRET` 不能留成 `<app_secret>` 这样的占位符。新版本会校验它，值不合法或者像占位符时会直接拒绝启动。
+
+这两个值都可以用下面的命令生成，每次执行结果都不同，分别生成两个填进去即可：
+
+```shell
+openssl rand -hex 32
+```
+
+> [!NOTE] 关于 `caddy_default`
+> 上篇文章里提过，这是启动 Caddy 时创建的默认网络。这里把 umami 和数据库都接进这个网络，一方面 Caddy 才能按容器名找到 umami 并转发请求，另一方面两个容器都不需要对外暴露端口，外面只能通过 Caddy 访问，更加安全。
+>
+> 也有另一种接法：让 umami 和数据库单独组成一个网络，再把 umami 额外接入 `caddy_default`，效果是一样的。
+
+### 2. 启动 Umami
+
+```sh
+docker compose up -d
+```
+
+会同时启动 umami 和数据库两个容器，两者都正常启动，应用才算可用。第一次启动时 umami 会自动在数据库里建表，稍等十几秒，用下面的命令确认容器状态：
+
+```sh
+docker compose ps
+```
+
+看到两个容器的状态都是 `healthy` 就可以了。如果 umami 一直重启，多半是 `DATABASE_URL` 或 `APP_SECRET` 没配对。
+
+### 3. 配置反向代理
+
+需要先把域名的 DNS 指向服务器，再修改 Caddy 的配置文件：
+
+```sh
+um.example.com {
+    # 容器名:端口；同在 caddy_default 网络，所以能直接用 umami 这个名字
+    reverse_proxy umami:3000 {
+        # 把访客真实 IP 写进 X-Real-IP，对应上面的 CLIENT_IP_HEADER
+        header_up X-Real-IP {http.request.remote.host}
+    }
+
+    # 按浏览器支持协商 gzip 或 zstd 压缩响应
+    encode gzip zstd
+
+    # 安全相关的响应头
+    header {
+        # 让浏览器以后都用 HTTPS，一年内不再尝试 http
+        Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+        # 禁止浏览器猜文件类型，避免把内容当成脚本执行
+        X-Content-Type-Options "nosniff"
+        # 只允许同源页面用 iframe 嵌入，防止被别的站套壳
+        X-Frame-Options "SAMEORIGIN"
+        # 跨站跳转时只带域名，不带完整路径，减少信息泄露
+        Referrer-Policy "strict-origin-when-cross-origin"
+        # 删掉 Server 响应头，不暴露用的什么服务器
+        -Server
+    }
+
+    # 访问日志
+    log {
+        # 写到容器内的文件，按 10MiB 切分，最多保留 5 份
+        output file /var/log/caddy/um.example.com.log {
+            roll_size 10MiB
+            roll_keep 5
+        }
+        # 每行一条 JSON，方便之后用工具统计
+        format json
+    }
+}
+```
+
+然后 reload 使其生效：
+
+```sh
+docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+```
+
+> [!WARNING] 日志目录没有持久化
+> 日志写在容器内的 `/var/log/caddy/`，而上一篇的 Caddy 容器并没有把这个目录挂到宿主机。容器一旦重建，日志就没了。想保留的话，在 Caddy 的 `compose.yml` 里补一条挂载，比如 `- ./logs:/var/log/caddy`。
+
+### 4. 首次登录
+
+浏览器打开 `https://um.example.com`，用默认账号登录：
+
+- 用户名：`admin`
+- 密码：`umami`
+
+首次登录会强制修改密码，改完才能进入后台。进去之后先新建一个网站，拿到它的跟踪脚本，把这段脚本加到你要统计的页面里，数据才会开始进来。
+
+> [!TIP]
+> Umami 的跟踪脚本默认会走 `https://um.example.com/script.js`，也就是你的域名，所以修改域名之后脚本地址也要跟着调整。如果站点是全静态部署的，记得在构建时就把这个地址写进去。
+
+## 总结
+
+到这里，Umami 就搭好了：Caddy 负责把域名流量反向代理进 umami，数据库单独跑在容器里，两个容器通过 `caddy_default` 和 umami 连通，都不对外暴露端口。
+
+整个过程里最容易踩坑的就是那两个密钥：数据库密码要两处一致，`APP_SECRET` 必须换成真实值。除此之外，剩下的都是加个网站、贴一段脚本的事。

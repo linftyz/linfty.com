@@ -83,5 +83,9 @@
   {
     "name": "自托管",
     "slug": "self-hosted"
+  },
+  {
+    "name": "Umami",
+    "slug": "umami"
   }
 ]
