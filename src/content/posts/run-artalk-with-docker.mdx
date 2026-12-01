@@ -1,0 +1,130 @@
+---
+title: "自建 Artalk 评论系统的全过程"
+date: 2026-12-01
+category: "experiments"
+tags: ["caddy", "docker", "artalk", "self-hosted"]
+description: "基于 Docker 和 Caddy，部署 Artalk 评论系统。"
+cover: "/cover/blog.webp"
+---
+
+之前写过一篇 [《Astro 网站接入 Artalk 评论系统》](/posts/astro-artalk-comment-system/)，那篇主要讲 Astro 网站怎么接入 Artalk 的客户端，服务端部署只是一笔带过。这篇补上另一半：基于 Docker 和 Caddy 反向代理，把 Artalk 服务端跑起来，绑定域名，然后接入网站。
+
+## 先看效果展示
+
+![接入后评论区显示的效果](https://images.linfty.com/2026/12/artalk-comments.webp)
+
+![评论区右下角的控制中心，主要是管理评论、页面和站点](https://images.linfty.com/2026/12/artalk-backend.webp)
+
+## 开始搭建
+
+### 1. 建目录、写配置
+
+我把每个服务都放在 `/opt/docker` 下单独的目录里，统一进行管理，方便进行备份和迁移：
+
+```sh
+mkdir /opt/docker/artalk
+cd /opt/docker/artalk
+touch /opt/docker/artalk/compose.yml
+```
+
+compose.yml 的内容：
+
+```yaml
+services:
+  artalk:
+    container_name: artalk
+    image: artalk/artalk-go
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+    environment:
+      - TZ=Asia/Shanghai
+      - ATK_LOCALE=zh-CN
+      - ATK_SITE_DEFAULT=<站点名字>
+      - ATK_SITE_URL=<你的网站地址>
+    networks:
+      - caddy_default
+
+networks:
+  caddy_default:
+    external: true
+```
+
+这里没写 `ports`，第 4 节配 Caddy 的时候会说为什么。
+
+官方示例里的 `version: "3.8"` 我也去掉了，新版 Docker Compose 已经不认这个字段，留着只会提示过时。
+
+两个占位符要注意：
+
+- `ATK_SITE_DEFAULT` 是站点名字，后台站点列表里显示的就是它。
+- `ATK_SITE_URL` 填**评论所属网站的地址**，不是 Artalk 自己的地址。比如博客在 `https://example.com`，这里就填它，而不是 `https://atk.example.com`。填成 Artalk 的域名，评论就会被归到一个空站点下面，博客那边反而看不到。
+
+### 2. 启动
+
+```sh
+docker compose up -d
+docker compose ps
+```
+
+`artalk` 显示 `Up` 就算起来了。第一次启动会在 `./data` 下建一个 SQLite 数据库，评论都存在里面，别随手删这个目录。
+
+数据库我用的是默认的 SQLite，主要目前评论的数据量和写入频率都不高，SQLite 足够用了，并且配置起来也更加简单。以后想换 MySQL 或 PostgreSQL 可以再修改配置。
+
+### 3. 创建管理员账号
+
+没有管理员账号就进不了后台，容器起来之后就要做这一步：
+
+```sh
+docker exec -it artalk artalk admin
+```
+
+命令会依次问用户名、邮箱、密码。如果用户名已经存在，它会把密码重置并把该账号设为管理员，如果出现忘记密码的情况，可以使用这种方式进行重置。
+
+### 4. 反向代理
+
+Caddy 这块我只用了最基础的反向代理，很简单：
+
+```sh
+atk.example.com {
+    reverse_proxy artalk:23366
+}
+```
+
+这里就不细说了，之前说过很多次，就简单提一嘴，其实就是将绑定到服务器的域名，代理到 artalk 容器中的服务，访问域名，就等同于访问服务。更多高级的配置我暂时还没用上。
+
+然后重新加载 Caddy 的配置文件，使其生效：
+
+```sh
+docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+```
+
+> [!NOTE] 想让评论显示 IP 属地
+> 光在 Caddy 这边加 Header 不行，Artalk 默认不读代理头，取到的是 Caddy 容器的内网 IP。要在 compose 里加 `ATK_HTTP_PROXY_HEADER=X-Forwarded-For` 才行。我感觉用处不大就没开。
+
+### 5. 进入后台
+
+浏览器打开 `https://atk.example.com`，如果没有登录过，Artalk 会自动跳到登录界面，用第 3 步创建的管理员邮箱和密码登录即可。
+
+除此之外，从评论区右下角也能进入控制中心。
+
+### 6. 接进网站
+
+最后接入网站时 `server` 改成自建 Artalk 的地址就可以用了：
+
+```js
+Artalk.init({
+  el: "#atk-comments",
+  server: "https://atk.example.com",
+  site: "我的博客", // 和 ATK_SITE_DEFAULT 一致
+  pageTitle: document.title,
+  pageKey: location.pathname,
+});
+```
+
+`site` 要和 compose 里的 `ATK_SITE_DEFAULT` 写的一样，不一致的话评论会算到另一个站点下面，后台就看不到了。深色模式、样式这些上一篇写过了，这里不重复。
+
+## 总结
+
+到这里 Artalk 就搭好了，容器运行在内网，通过 Caddy 代理出去，管理员账号建好，网站接入之后，就有评论区了。
+
+配置本身没多少东西，就是几个值容易填错：`ATK_SITE_URL` 要填博客地址不是 Artalk 的域名，反代端口是 `23366` 不是 `8080`，客户端的 `site` 要和 `ATK_SITE_DEFAULT` 对上。这几个对了基本就不会有问题。
