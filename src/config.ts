@@ -14,6 +14,7 @@ export const themeConfig: ThemeConfig = {
     { label: "归档", href: "/archive" },
     { label: "分类", href: "/categories" },
     { label: "标签", href: "/tags" },
+    { label: "友链", href: "/friends" },
     { label: "关于", href: "/about" },
   ],
   date: {

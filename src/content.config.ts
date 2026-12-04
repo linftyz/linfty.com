@@ -48,6 +48,17 @@ const tags = defineCollection({
   }),
 });
 
+const friends = defineCollection({
+  loader: file("./src/content/miscs/friends.json"),
+  schema: z.object({
+    name: z.string().max(32),
+    description: z.string().max(240).default(""),
+    link: z.string().url(),
+    avatar: z.string().url().optional(),
+    order: z.number().default(0),
+  }),
+});
+
 const pages = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
   schema: z.object({
@@ -56,4 +67,4 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { posts, categories, tags, pages };
+export const collections = { posts, categories, tags, friends, pages };

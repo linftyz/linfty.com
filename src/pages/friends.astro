@@ -1,0 +1,171 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { themeConfig } from "@/config";
+import Copy from "@lucide/astro/icons/copy";
+import Check from "@lucide/astro/icons/check";
+
+const { site } = themeConfig;
+const email = "hi@linfty.com";
+
+const entries = await getCollection("friends");
+const friends = entries
+  .map((entry) => entry.data)
+  .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name, "zh-CN"));
+
+const myInfo = [
+  { label: "名称", value: site.title },
+  { label: "地址", value: site.url },
+  { label: "简介", value: site.description },
+  { label: "头像", value: `${site.url}/favicon.png` },
+  { label: "邮箱", value: email },
+];
+
+const copyText = myInfo.map((row) => `${row.label}：${row.value}`).join("\n");
+
+const need = ["站点名称", "站点地址", "一句话简介", "头像链接"];
+---
+
+<BaseLayout title="友链" description="常去的一些地方，以及交换友链的方式。">
+  <header class="mb-8">
+    <h1 class="m-0 mb-2 font-serif text-[1.55rem] font-semibold tracking-[3px] text-heading">
+      友链
+    </h1>
+    <p class="text-[0.86rem] leading-[1.85] tracking-[1px] text-muted-foreground">
+      经常会去逛逛的一些网站
+    </p>
+  </header>
+
+  <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 max-[561px]:grid-cols-1">
+    {friends.map((friend) => (
+      <li>
+        <a
+          href={friend.link}
+          class="group flex h-full gap-3.5 rounded-[4px] border border-border-soft bg-surface p-4 transition-colors hover:border-accent/45"
+          target="_blank"
+          rel="noopener"
+        >
+          {friend.avatar ? (
+            <img
+              src={friend.avatar}
+              alt=""
+              width="44"
+              height="44"
+              loading="lazy"
+              decoding="async"
+              class="h-11 w-11 shrink-0 rounded-[3px] border border-border-soft bg-background object-cover"
+            />
+          ) : (
+            <span
+              class="grid h-11 w-11 shrink-0 place-items-center rounded-[3px] bg-accent/10 font-serif text-[1.05rem] text-accent transition-colors group-hover:bg-accent/18"
+              aria-hidden="true"
+            >
+              {friend.name.slice(0, 1)}
+            </span>
+          )}
+          <span class="min-w-0">
+            <span class="block truncate font-serif text-[.98rem] font-semibold tracking-[.06em] text-heading transition-colors group-hover:text-accent">
+              {friend.name}
+            </span>
+            <span class="mt-1 block text-[.76rem] leading-[1.7] tracking-[.5px] text-muted-foreground">
+              {friend.description}
+            </span>
+            <span class="mt-1.5 block truncate font-mono text-[.68rem] tracking-[.3px] text-muted-foreground/70">
+              {friend.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+            </span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <section class="mt-10 border-t border-dashed border-border-soft pt-8">
+    <h2 class="m-0 mb-2 font-serif text-[1.18rem] font-semibold tracking-[2px] text-heading">
+      交换友链
+    </h2>
+    <p class="mb-6 max-w-[42em] text-[.88rem] leading-[1.9] tracking-[.03em] text-foreground">
+      欢迎交换友链，可以发邮件给我，或者直接在下方评论。一般情况下，我会在 24
+      小时内处理。以下是本站信息，以及交换友链需要提供的信息。
+    </p>
+
+    <div class="grid gap-6 min-[561px]:grid-cols-2">
+      <div class="rounded-[4px] border border-border-soft bg-surface p-4">
+        <div class="mb-3 flex items-center justify-between">
+          <h3 class="m-0 text-[.8rem] tracking-[1.5px] text-heading">
+            本站信息
+          </h3>
+          <button
+            type="button"
+            data-copy={copyText}
+            class="group/copy flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-border-soft px-2 py-1 text-[.72rem] tracking-[1px] text-muted-foreground transition-colors hover:border-accent/50 hover:text-accent"
+          >
+            <Copy
+              size={12}
+              stroke-width={1.6}
+              class="group-[.is-copied]/copy:hidden"
+            />
+            <Check
+              size={12}
+              stroke-width={1.6}
+              class="hidden group-[.is-copied]/copy:block"
+            />
+            <span class="group-[.is-copied]/copy:hidden">复制</span>
+            <span class="hidden group-[.is-copied]/copy:inline">已复制</span>
+          </button>
+        </div>
+        <dl class="m-0 grid grid-cols-[2.6rem_1fr] gap-x-2 gap-y-2 text-[.78rem] leading-[1.6]">
+          {myInfo.map((row) => (
+            <>
+              <dt class="tracking-[1px] text-muted-foreground">{row.label}</dt>
+              <dd class="m-0 break-all font-mono text-[.74rem] text-foreground">
+                {row.value}
+              </dd>
+            </>
+          ))}
+        </dl>
+      </div>
+
+      <div class="rounded-[4px] border border-border-soft bg-surface p-4">
+        <h3 class="m-0 mb-3 text-[.8rem] tracking-[1.5px] text-heading">
+          需要提供
+        </h3>
+        <ol class="m-0 list-none p-0">
+          {need.map((item, i) => (
+            <li class="flex items-baseline gap-2.5 py-1 text-[.78rem] leading-[1.6] text-foreground">
+              <span class="font-mono text-[.68rem] text-muted-foreground/60">
+                {i + 1}
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+
+    <p class="mt-5 text-[.82rem] leading-[1.9] tracking-[.5px] text-muted-foreground">
+      如果能顺手把本站放到你的友链里就更好了。
+    </p>
+  </section>
+</BaseLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLElement>("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.dataset.copy ?? "";
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        btn.classList.add("is-copied");
+        setTimeout(() => btn.classList.remove("is-copied"), 1600);
+      });
+    });
+  });
+</script>
