@@ -4,6 +4,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import { themeConfig } from "@/config";
 import Copy from "@lucide/astro/icons/copy";
 import Check from "@lucide/astro/icons/check";
+import Comments from "@/components/Comments.astro";
 
 const { site } = themeConfig;
 const email = "hi@linfty.com";
@@ -145,6 +146,13 @@ const need = ["站点名称", "站点地址", "一句话简介", "头像链接"]
     <p class="mt-5 text-[.82rem] leading-[1.9] tracking-[.5px] text-muted-foreground">
       如果能顺手把本站放到你的友链里就更好了。
     </p>
+  </section>
+
+  <section class="mt-10 border-t border-dashed border-border-soft pt-8">
+    <h2 class="m-0 mb-6 font-serif text-[1.18rem] font-semibold tracking-[2px] text-heading">
+      留言
+    </h2>
+    <Comments />
   </section>
 </BaseLayout>
 
