@@ -16,7 +16,7 @@ for (const post of posts) {
 const years = [...byYear.keys()].sort((a, b) => b - a);
 ---
 
-<BaseLayout title="归档">
+<BaseLayout title="归档" description="所有文章的归档，按照时间顺序配列。">
   <PageHeader
     title="归档"
     stats={[`共 ${posts.length} 篇文章`, `${years.length} 个年份`]}

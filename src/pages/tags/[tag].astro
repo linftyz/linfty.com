@@ -28,7 +28,12 @@ const { tag, posts } = Astro.props;
 const { categories } = await getTaxonomies();
 ---
 
-<BaseLayout title={`标签：${tag.data.name}`}>
+<BaseLayout
+  title={`标签：${tag.data.name}`}
+  description={
+    tag.data.description || `跟 ${tag.data.name} 有关的文章都在这里。`
+  }
+>
   <PageHeader title={`#${tag.data.name}`} stats={[`${posts.length} 篇文章`]} />
 
   {tag.data.description && (

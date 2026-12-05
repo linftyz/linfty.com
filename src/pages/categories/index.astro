@@ -16,6 +16,7 @@ for (const post of posts) {
 
 const list = [...categories.values()]
   .map((category) => ({ category, count: counts.get(category.id) ?? 0 }))
+  .filter(({ count }) => count > 0)
   .sort(
     (a, b) =>
       b.count - a.count ||
@@ -23,7 +24,7 @@ const list = [...categories.values()]
   );
 ---
 
-<BaseLayout title="分类">
+<BaseLayout title="分类" description="所有文章的分类列表">
   <PageHeader
     title="分类"
     stats={[`共 ${list.length} 个分类`, `关联 ${posts.length} 篇文章`]}

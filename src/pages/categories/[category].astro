@@ -12,7 +12,7 @@ export const getStaticPaths = (async () => {
     getTaxonomies(),
   ]);
 
-  // 空分类也要生成，否则列表页的死链
+  // 空分类也生成：旧链接不 404，但页面 noindex
   return [...categories.values()].map((category) => ({
     params: { category: category.id },
     props: {
@@ -27,7 +27,10 @@ const { category, posts } = Astro.props;
 
 <BaseLayout
   title={`分类：${category.data.name}`}
-  description={category.data.description || undefined}
+  description={
+    category.data.description || `「${category.data.name} 分类下的文章。`
+  }
+  noindex={posts.length === 0}
 >
   <PageHeader title={category.data.name} stats={[`${posts.length} 篇文章`]} />
 
