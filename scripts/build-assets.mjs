@@ -18,13 +18,13 @@ const PLATE = "#fbfaf6";
 const INK = "#1b1b19";
 const RADIUS = 0.2; // 圆角占边长的比例
 
-// OG 图固定深色版，字标在深底上更立得住
 const OG = {
   bg: "#1c1b19",
-  glow: "#2a2724",
-  heading: "#e4e4e7",
-  slogan: "#8b7355",
-  muted: "#5c5852",
+  card: "#232220",
+  line: "#3c3833",
+  heading: "#e6e2dc",
+  slogan: "#948f88",
+  domain: "#948f88",
   mark: "#e8e6e1",
 };
 
@@ -67,25 +67,20 @@ function iconSvg(mark, size) {
 </svg>`;
 }
 
-/** OG 图 1200×630：字标居中偏上，标题与 slogan 依次排下 */
+/** OG 图 1200×630：深色卡片，左侧站名、右侧完整字标 */
 function ogSvg(logo) {
   const [, , lw, lh] = viewBox(logo);
-  const markW = 236;
-  const markH = (lh / lw) * markW;
-  const cx = 600;
-  const markTop = 60;
+  const markH = 380;
+  const markW = (lw / lh) * markH;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="${OG.bg}"/>
-  <radialGradient id="glow" cx="50%" cy="30%" r="58%">
-    <stop offset="0" stop-color="${OG.glow}"/>
-    <stop offset="0.72" stop-color="${OG.bg}"/>
-  </radialGradient>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <g transform="translate(${cx - markW / 2} ${markTop}) scale(${markW / lw})" color="${OG.mark}">${inner(logo)}</g>
-  <text x="${cx}" y="${markTop + markH + 58}" text-anchor="middle" font-family="${SERIF_STACK}" font-size="44" font-weight="600" letter-spacing="16" fill="${OG.heading}">${themeConfig.site.title}</text>
-  <text x="${cx}" y="${markTop + markH + 102}" text-anchor="middle" font-family="${SERIF_STACK}" font-size="20" letter-spacing="8" fill="${OG.slogan}">${themeConfig.site.description}</text>
-  <text x="${cx}" y="${markTop + markH + 160}" text-anchor="middle" font-family="${MONO_STACK}" font-size="15" letter-spacing="6" fill="${OG.muted}">${new URL(themeConfig.site.url).hostname}</text>
+  <rect x="72" y="64" width="1056" height="502" rx="6" fill="${OG.card}" stroke="${OG.line}"/>
+  <svg x="${880 - markW / 2}" y="${(630 - markH) / 2}" width="${markW}" height="${markH}" viewBox="${viewBox(logo).join(" ")}" color="${OG.mark}">${inner(logo)}</svg>
+  <text x="168" y="300" font-family="${SERIF_STACK}" font-size="72" font-weight="600" letter-spacing="10" fill="${OG.heading}">${themeConfig.site.title}</text>
+  <text x="168" y="356" font-family="${SERIF_STACK}" font-size="24" letter-spacing="8" fill="${OG.slogan}">${themeConfig.site.description}</text>
+  <line x1="168" y1="430" x2="620" y2="430" stroke="${OG.line}"/>
+  <text x="168" y="468" font-family="${MONO_STACK}" font-size="18" letter-spacing="4" fill="${OG.domain}">${new URL(themeConfig.site.url).hostname}</text>
 </svg>`;
 }
 

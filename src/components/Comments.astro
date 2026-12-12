@@ -112,6 +112,19 @@ import { ARTALK_SERVER } from "astro:env/client";
         box-shadow: none !important;
       }
 
+      /* 深色下主色是浅驼，Artalk 的白字按钮要换成深色字 */
+      .dark .atk-send-btn {
+        color: var(--background) !important;
+      }
+
+      .dark
+        .atk-layer-dialog-wrap
+        > .atk-layer-dialog
+        > .atk-layer-dialog-actions
+        button:active {
+        color: var(--background) !important;
+      }
+
       .atk-main-editor {
         border-radius: var(--radius);
         overflow: hidden;

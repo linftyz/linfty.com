@@ -81,7 +81,7 @@
 .prose h4 {
   margin: 2.6em 0 1.35em;
   padding-left: 12px;
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--border);
   color: var(--heading);
   font-size: 1.12rem;
   font-weight: 600;
@@ -125,7 +125,7 @@
 }
 
 .prose li::marker {
-  color: var(--accent);
+  color: var(--muted-foreground);
   font-size: 0.86em;
 }
 

@@ -1,32 +1,31 @@
 :root {
   color-scheme: light;
 
-  --background: #f6f5f2;
-  --card: #fffefc;
-  --card-border: rgba(139, 115, 85, 0.07);
-  --surface: #ffffff;
+  --background: oklch(97.01% 0.0041 91.45);
+  --card: oklch(99.72% 0.0028 84.56);
+  --card-border: oklch(57.07% 0.0526 72.67 / 0.07);
+  --surface: oklch(100% 0 0);
 
-  --foreground: #3f3f46;
-  --heading: #27272a;
-  --muted-foreground: #71717a;
+  --foreground: oklch(36.13% 0.0094 80.68);
+  --heading: oklch(27.75% 0.0078 84.59);
+  --muted-foreground: oklch(54.4% 0.0124 76.53);
 
   /* 原 #8b7355 浅底只有 4.11:1，不够 AA；压深到 4.55:1 */
-  --accent: #846c4e;
-  /* 参考站的橙在白底只有 3.9:1，压深到 4.9:1 */
-  --accent-strong: #a85c26;
+  --accent: oklch(54.68% 0.0531 72.57);
+  --accent-strong: oklch(42.73% 0.0456 71.21);
 
-  --border: #d4d4d6;
-  --border-soft: #e4e4e7;
-  --code-bg: #f6f6f4;
+  --border: oklch(87.11% 0.0105 81.79);
+  --border-soft: oklch(91.4% 0.0104 81.79);
+  --code-bg: oklch(96.13% 0.007 88.64);
 
   --radius: 4px;
 
   /* satteri-callouts 的 obsidian 主题按这组变量取色 */
-  --callout-note-color-light: #3b6ea5;
-  --callout-tip-color-light: #3f7d54;
-  --callout-important-color-light: #7b5ca8;
-  --callout-warning-color-light: #a06a1e;
-  --callout-caution-color-light: #b04a3a;
+  --callout-note-color-light: oklch(52.85% 0.1031 251.92);
+  --callout-tip-color-light: oklch(50.34% 0.0934 150.16);
+  --callout-important-color-light: oklch(53.94% 0.1191 301.34);
+  --callout-warning-color-light: oklch(50.88% 0.1004 69.78);
+  --callout-caution-color-light: oklch(54% 0.1369 31.01);
   --callout-danger-color-light: var(--callout-caution-color-light);
   --callout-info-color-light: var(--callout-note-color-light);
   --callout-success-color-light: var(--callout-tip-color-light);
@@ -42,27 +41,27 @@
 .dark {
   color-scheme: dark;
 
-  --background: #1c1b19;
-  --card: #232220;
-  --card-border: rgba(139, 115, 85, 0.07);
-  --surface: #1f1f22;
+  --background: oklch(22.25% 0.0041 84.59);
+  --card: oklch(25.23% 0.004 84.58);
+  --card-border: oklch(57.07% 0.0526 72.67 / 0.07);
+  --surface: oklch(24.46% 0.0064 78.21);
 
-  --foreground: #c8c8cd;
-  --heading: #e4e4e7;
-  --muted-foreground: #90909a;
+  --foreground: oklch(83.2% 0.01 72.65);
+  --heading: oklch(91.42% 0.0092 78.28);
+  --muted-foreground: oklch(65.22% 0.0118 76.56);
 
-  --accent: #d4c4b0;
-  --accent-strong: #e0ad7d;
+  --accent: oklch(82.82% 0.0327 73.47);
+  --accent-strong: oklch(89.28% 0.0282 70.92);
 
-  --border: #3f3f46;
-  --border-soft: rgba(63, 63, 70, 0.55);
-  --code-bg: #17171a;
+  --border: oklch(34.31% 0.0102 73.57);
+  --border-soft: oklch(34.31% 0.0102 73.57 / 0.55);
+  --code-bg: oklch(20.58% 0.0066 78.17);
 
-  --callout-note-color-dark: #7fa9d6;
-  --callout-tip-color-dark: #7cc196;
-  --callout-important-color-dark: #b39bd6;
-  --callout-warning-color-dark: #d3a561;
-  --callout-caution-color-dark: #e08878;
+  --callout-note-color-dark: oklch(72.13% 0.0802 250.69);
+  --callout-tip-color-dark: oklch(75.31% 0.0938 156.01);
+  --callout-important-color-dark: oklch(73.15% 0.0876 302.91);
+  --callout-warning-color-dark: oklch(75% 0.1016 75.93);
+  --callout-caution-color-dark: oklch(71.56% 0.1113 31.07);
   --callout-danger-color-dark: var(--callout-caution-color-dark);
   --callout-info-color-dark: var(--callout-note-color-dark);
   --callout-success-color-dark: var(--callout-tip-color-dark);
