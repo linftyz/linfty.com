@@ -68,7 +68,7 @@ const need = ["站点名称", "站点地址", "一句话简介", "头像链接"]
             <span class="block truncate font-serif text-[.98rem] font-semibold tracking-[.06em] text-heading transition-colors group-hover:text-accent">
               {friend.name}
             </span>
-            <span class="mt-1 block text-[.76rem] leading-[1.7] tracking-[.5px] text-muted-foreground">
+            <span class="mt-1 block text-[.75rem] leading-[1.7] tracking-[.5px] text-muted-foreground">
               {friend.description}
             </span>
             <span class="mt-1.5 block truncate font-mono text-[.68rem] tracking-[.3px] text-muted-foreground/70">
@@ -81,10 +81,10 @@ const need = ["站点名称", "站点地址", "一句话简介", "头像链接"]
   </ul>
 
   <section class="mt-10 border-t border-dashed border-border-soft pt-8">
-    <h2 class="m-0 mb-2 font-serif text-[1.18rem] font-semibold tracking-[2px] text-heading">
+    <h2 class="m-0 mb-2 font-serif text-[1.18rem] font-semibold tracking-[.025em] text-heading">
       交换友链
     </h2>
-    <p class="mb-6 max-w-[42em] text-[.88rem] leading-[1.9] tracking-[.03em] text-foreground">
+    <p class="mb-6 max-w-[42em] text-[.88rem] leading-[1.8] text-foreground">
       欢迎交换友链，可以发邮件给我，或者直接在下方评论。一般情况下，我会在 24
       小时内处理。以下是本站信息，以及交换友链需要提供的信息。
     </p>
@@ -98,7 +98,7 @@ const need = ["站点名称", "站点地址", "一句话简介", "头像链接"]
           <button
             type="button"
             data-copy={copyText}
-            class="group/copy flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-border-soft px-2 py-1 text-[.72rem] tracking-[1px] text-muted-foreground transition-colors hover:border-accent/50 hover:text-accent"
+            class="group/copy flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-border-soft px-2 py-1 text-[.75rem] tracking-[1px] text-muted-foreground transition-colors hover:border-accent/50 hover:text-accent"
           >
             <Copy
               size={12}
@@ -118,7 +118,7 @@ const need = ["站点名称", "站点地址", "一句话简介", "头像链接"]
           {myInfo.map((row) => (
             <>
               <dt class="tracking-[1px] text-muted-foreground">{row.label}</dt>
-              <dd class="m-0 break-all font-mono text-[.74rem] text-foreground">
+              <dd class="m-0 break-all font-mono text-[.75rem] text-foreground">
                 {row.value}
               </dd>
             </>
@@ -149,7 +149,7 @@ const need = ["站点名称", "站点地址", "一句话简介", "头像链接"]
   </section>
 
   <section class="mt-10 border-t border-dashed border-border-soft pt-8">
-    <h2 class="m-0 mb-6 font-serif text-[1.18rem] font-semibold tracking-[2px] text-heading">
+    <h2 class="m-0 mb-6 font-serif text-[1.18rem] font-semibold tracking-[.025em] text-heading">
       留言
     </h2>
     <Comments />

@@ -24,14 +24,14 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
 
   {years.map((year) => (
     <section class="mt-8.5 first:mt-0">
-      <h2 class="mb-3.5 text-[1.05rem] font-normal tracking-[2px] text-heading">
+      <h2 class="mb-3.5 font-serif text-[1.05rem] font-normal tracking-[.025em] text-heading">
         {year}
       </h2>
       <ul class="m-0 list-none p-0">
         {byYear.get(year)!.map((post) => (
           <li class="grid grid-cols-[54px_minmax(0,1fr)_auto] items-baseline gap-3.5 py-[9px] max-[561px]:grid-cols-[48px_minmax(0,1fr)]">
             <time
-              class="text-[.76rem] tracking-[1px] text-muted-foreground"
+              class="text-[.75rem] tracking-[1px] tabular-nums text-muted-foreground"
               datetime={post.data.date.toISOString()}
             >
               {shortDate(post.data.date)}
@@ -42,7 +42,7 @@ const years = [...byYear.keys()].sort((a, b) => b - a);
             >
               {post.data.title}
             </a>
-            <span class="text-[.76rem] text-muted-foreground max-[561px]:hidden">
+            <span class="text-[.75rem] text-muted-foreground max-[561px]:hidden">
               {wordCount(post.body ?? "")} 字
             </span>
           </li>

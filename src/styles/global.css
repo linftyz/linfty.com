@@ -6,6 +6,11 @@
 @import "./embedded-media.css";
 
 @layer base {
+  body {
+    /* 中英之间自动留 1/8 em，替代各处手写 letter-spacing 兜底 */
+    text-autospace: normal;
+  }
+
   html {
     /* 长短页切换时滚动条槽位恒定，否则内容会左右跳 15px。
        只在桌面生效：移动端没有常驻滚动条，保留这 15px 会让内容左右不对称 */
@@ -67,37 +72,33 @@
 }
 
 .prose p {
-  font-size: 0.96rem;
-  letter-spacing: 0.08em;
-  line-height: 2;
-  text-align: justify;
+  font-size: 1rem;
+  line-height: 1.8;
+  text-align: start;
   word-break: normal;
   overflow-wrap: anywhere;
 }
 
-/* 标题靠左竖线分层，字号只比正文大一档 */
+/* 标题靠字体与字重分层，字号只比正文大一档 */
 .prose h2,
 .prose h3,
 .prose h4 {
   margin: 2.6em 0 1.35em;
-  padding-left: 12px;
-  border-left: 3px solid var(--border);
   color: var(--heading);
-  font-size: 1.12rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
   font-weight: 600;
-  letter-spacing: 2px;
+  letter-spacing: 0.025em;
   line-height: 1.6;
 }
 
 .prose h3 {
-  border-left-width: 2px;
-  font-size: 1.02rem;
+  font-size: 1.0625rem;
 }
 
+/* h4 与正文同号，靠字重和段距区分，不再单独占一档 */
 .prose h4 {
-  border-left: 0;
-  padding-left: 0;
-  font-size: 0.96rem;
+  font-size: 1rem;
 }
 
 /* Preflight 把 list-style 清成 none，这里必须显式装回来，否则符号和编号都不显示 */
@@ -105,9 +106,8 @@
 .prose ol {
   padding-left: 1.7em;
   list-style-position: outside;
-  font-size: 0.94rem;
-  letter-spacing: 0.035em;
-  line-height: 1.95;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
 .prose ul {
@@ -136,11 +136,11 @@
 
 .prose blockquote {
   padding: 4px 0 4px 18px;
+  /* impeccable-disable-next-line side-tab: 引文左侧竖线是通用排版惯例，配色为中性 --border 而非强调色 */
   border-left: 3px solid var(--border);
   color: var(--muted-foreground);
-  font-size: 0.92rem;
-  letter-spacing: 0.08em;
-  line-height: 2;
+  font-size: 1rem;
+  line-height: 1.8;
 }
 
 /* callout 内部收窄段距，否则撑得很难看 */
@@ -188,7 +188,7 @@
 .prose figcaption {
   margin-top: 9px;
   color: var(--muted-foreground);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   letter-spacing: 1px;
   text-align: center;
 }
