@@ -40,7 +40,7 @@ const category = categoryName(post, categories);
 >
   <article>
     <header class="mb-6.5">
-      <h1 class="m-0 font-serif text-[1.5rem] leading-[1.7] font-semibold tracking-[3px] text-heading">
+      <h1 class="m-0 text-balance font-serif text-[1.5rem] leading-[1.7] font-semibold tracking-[3px] text-heading">
         {title}
       </h1>
 
@@ -72,7 +72,7 @@ const category = categoryName(post, categories);
       <img
         src={cover}
         alt={title}
-        class="mb-8 aspect-[2/1] max-h-[360px] w-full overflow-hidden rounded-md border border-border-soft object-cover object-top saturate-[.92]"
+        class="mb-8 aspect-[2/1] max-h-[360px] w-full overflow-hidden rounded-md border border-border-soft object-cover object-top saturate-[.92] dark:brightness-[.85] dark:contrast-[.95]"
         loading="eager"
         fetchpriority="high"
         decoding="async"
@@ -113,7 +113,7 @@ const category = categoryName(post, categories);
       {older ? (
         <a
           href={`/posts/${older.id}`}
-          class="text-foreground transition-colors hover:text-accent"
+          class="text-[.875rem] text-foreground transition-colors hover:text-accent"
         >
           {older.data.title}
         </a>
@@ -128,7 +128,7 @@ const category = categoryName(post, categories);
       {newer ? (
         <a
           href={`/posts/${newer.id}`}
-          class="text-foreground transition-colors hover:text-accent"
+          class="text-[.875rem] text-foreground transition-colors hover:text-accent"
         >
           {newer.data.title}
         </a>

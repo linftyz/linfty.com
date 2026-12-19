@@ -32,8 +32,8 @@ const list = [...categories.values()]
 
   <ul class="m-0 list-none p-0">
     {list.map(({ category, count }) => (
-      <li class="border-b border-dashed border-border-soft py-[23px] first:pt-0">
-        <div class="flex flex-wrap items-baseline gap-x-[11px]">
+      <li class="border-b border-dashed border-border-soft py-[17px] first:pt-0">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-[11px]">
           <h2 class="m-0 font-serif text-[1.08rem] font-semibold leading-[1.6]">
             <a
               href={`/categories/${category.id}`}
@@ -43,7 +43,7 @@ const list = [...categories.values()]
             </a>
           </h2>
           <span class="text-[.75rem] tracking-[1px] text-muted-foreground">
-            · {count} 篇
+            {count} 篇
           </span>
         </div>
 

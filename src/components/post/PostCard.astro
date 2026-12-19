@@ -25,63 +25,106 @@ const {
 ---
 
 <li class="group border-b border-dashed border-border-soft py-[23px] first:pt-0">
-  <div
-    class:list={[
-      cover &&
-        "grid grid-cols-[minmax(0,1fr)_156px] items-center gap-5 max-[561px]:grid-cols-1",
-    ]}
-  >
-    <div class="min-w-0">
-      <h2 class="m-0 mb-2.5 font-serif text-[1.08rem] font-semibold leading-[1.6]">
-        <a
-          href={href}
-          class="border-b border-border tracking-[.025em] text-heading transition-colors hover:border-accent hover:text-accent"
-        >
-          {title}
-        </a>
-      </h2>
-
-      <p class="text-[.91rem] leading-[1.8] text-foreground line-clamp-3">
-        {excerpt}
-      </p>
-
-      <div class="mt-[7px] flex items-center justify-between gap-4 text-[.75rem] tracking-[.5px] text-muted-foreground max-[561px]:items-start max-[561px]:text-[.75rem]">
-        <span>
-          <time datetime={date.toISOString()}>{fullDate(date)}</time>
-          {category &&
-            (categoryHref ? (
-              <a
-                href={categoryHref}
-                class="whitespace-nowrap transition-colors hover:text-accent"
-              >
-                {" · "}
-                {category}
-              </a>
-            ) : (
-              <span class="whitespace-nowrap"> · {category}</span>
-            ))}
-          {readingTime && ` · ${readingTime} 分钟阅读`}
-        </span>
-        <a
-          href={href}
-          class="shrink-0 border-b border-transparent tracking-[1px] transition-colors hover:border-accent hover:text-accent"
-        >
-          阅读全文
-        </a>
-      </div>
-    </div>
+  <div class="post-card">
+    <h2 class="post-title m-0 font-serif text-[1.08rem] font-semibold leading-[1.6] text-balance">
+      <a
+        href={href}
+        class="border-b border-border tracking-[.025em] text-heading transition-colors hover:border-accent hover:text-accent"
+      >
+        {title}
+      </a>
+    </h2>
 
     {cover && (
-      <div class="overflow-hidden rounded-md max-[561px]:order-first">
+      <a
+        href={href}
+        tabindex="-1"
+        aria-hidden="true"
+        class="post-cover block overflow-hidden rounded-md"
+      >
         <!-- 悬停时封面轻微放大；group 挂在 li 上，整行都会触发 -->
         <img
           src={cover}
-          alt={title}
+          alt=""
           loading="lazy"
           decoding="async"
-          class="aspect-[16/10] w-full rounded-md border border-border-soft object-cover saturate-[.88] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          class="aspect-[16/10] w-full rounded-md border border-border-soft object-cover saturate-[.88] transition-transform duration-500 ease-out group-hover:scale-[1.03] dark:brightness-[.82] dark:contrast-[.95]"
         />
-      </div>
+      </a>
     )}
+
+    <p class="post-excerpt m-0 text-[.91rem] leading-[1.8] text-foreground line-clamp-3 text-pretty">
+      {excerpt}
+    </p>
+
+    <div class="post-meta flex items-center gap-4 text-[.75rem] tracking-[.5px] text-muted-foreground">
+      <span>
+        <time datetime={date.toISOString()}>{fullDate(date)}</time>
+        {category &&
+          (categoryHref ? (
+            <a
+              href={categoryHref}
+              class="whitespace-nowrap transition-colors hover:text-accent"
+            >
+              {" · "}
+              {category}
+            </a>
+          ) : (
+            <span class="whitespace-nowrap"> · {category}</span>
+          ))}
+        {readingTime && ` · ${readingTime} 分钟阅读`}
+      </span>
+    </div>
   </div>
 </li>
+
+<style>
+  .post-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 156px;
+    column-gap: 20px;
+  }
+  .post-title {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 10px;
+  }
+  .post-cover {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+  }
+  .post-excerpt {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .post-meta {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: 7px;
+  }
+  .post-card:not(:has(.post-cover)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (max-width: 561px) {
+    .post-card {
+      grid-template-columns: minmax(0, 1fr) 96px;
+      column-gap: 12px;
+    }
+    .post-title {
+      grid-column: 1 / -1;
+    }
+    .post-cover {
+      grid-row: 2;
+      align-self: start;
+    }
+    .post-excerpt {
+      grid-row: 2;
+    }
+    .post-meta {
+      grid-column: 1 / -1;
+      margin-top: 9px;
+      font-size: 0.78rem;
+    }
+  }
+</style>

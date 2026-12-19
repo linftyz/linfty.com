@@ -89,7 +89,7 @@ const need = ["站点名称", "站点地址", "一句话简介", "头像链接"]
       小时内处理。以下是本站信息，以及交换友链需要提供的信息。
     </p>
 
-    <div class="grid gap-6 min-[561px]:grid-cols-2">
+    <div class="grid gap-6 min-[561px]:grid-cols-[1.25fr_1fr]">
       <div class="rounded-[4px] border border-border-soft bg-surface p-4">
         <div class="mb-3 flex items-center justify-between">
           <h3 class="m-0 text-[.8rem] tracking-[1.5px] text-heading">
@@ -118,7 +118,7 @@ const need = ["站点名称", "站点地址", "一句话简介", "头像链接"]
           {myInfo.map((row) => (
             <>
               <dt class="tracking-[1px] text-muted-foreground">{row.label}</dt>
-              <dd class="m-0 break-all font-mono text-[.75rem] text-foreground">
+              <dd class="m-0 break-words font-mono text-[.75rem] text-foreground">
                 {row.value}
               </dd>
             </>

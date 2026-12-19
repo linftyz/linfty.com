@@ -10,14 +10,16 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
 {items.length > 1 && (
-  <nav
-    class="my-9 border-l-2 border-border-soft py-1 pl-4.5"
-    aria-label="文章目录"
+  <details
+    class="my-7 border-l-2 border-border-soft py-1 pl-4.5"
+    open={items.length >= 5}
   >
-    <p class="mb-2.5 text-[.75rem] tracking-[3px] text-muted-foreground">
-      目录
-    </p>
-    <ul class="grid list-none gap-0.5 p-0">
+    <summary
+      class="cursor-pointer list-none text-[.75rem] tracking-[3px] text-muted-foreground transition-colors hover:text-accent [&::-webkit-details-marker]:hidden"
+    >
+      目录 · {items.length} 节
+    </summary>
+    <ul class="mt-2.5 grid list-none gap-0.5 p-0">
       {items.map((h) => (
         <li>
           <a
@@ -32,5 +34,5 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
         </li>
       ))}
     </ul>
-  </nav>
+  </details>
 )}
