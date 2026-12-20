@@ -1,0 +1,88 @@
+---
+title: "用 Docker 和 Caddy 自建轻量级笔记服务 Memos"
+date: 2026-12-20
+category: "experiments"
+tags: ["caddy", "docker", "self-hosted"]
+description: "最近又用上了 Memos，记录一下如何用 Docker Compose 部署，再用 Caddy 配置反向代理。"
+cover: "/cover/run-memos-with-docker.svg"
+draft: true
+---
+
+之前用过一段时间的 Memos，挺喜欢它的界面，资源占用也不高。后来服务器到期了，就没再继续用。
+
+最近又去看了看，发现新版本多了不少功能，界面还是很合我的胃口，于是又折腾了一下，重新部署了一个。
+
+[Memos](https://usememos.com/) 是一个开源的轻量级笔记工具。我主要是用来记录一些平时收集的资源，比如说感兴趣的工具、有意思的文章，还有提示词、skill啥的，也算是做个备忘录，免得忘记，想查起来也方便。
+
+感兴趣的话，可以先去[官方演示站](https://demo.usememos.com/)体验一下。
+
+## 开始搭建
+
+这次继续用之前搭好的 Docker 和 Caddy。如果你还没配置过 Caddy，可以先看一下[之前那篇文章](/posts/install-and-use-caddy)里用 Docker 部署 Caddy 的部分。
+
+### 1. 创建项目目录和配置文件
+
+```sh
+mkdir /opt/docker/memos
+cd /opt/docker/memos
+touch /opt/docker/memos/compose.yml
+```
+
+把下面的内容写入 `compose.yml`，记得把 `https://memos.example.com` 换成你实际用来访问 Memos 的地址。
+
+```yaml
+services:
+  memos:
+    image: neosmemo/memos:stable
+    container_name: memos
+    restart: unless-stopped
+    volumes:
+      - ./data:/var/opt/memos
+    environment:
+      MEMOS_PORT: 5230
+      MEMOS_DRIVER: sqlite
+      MEMOS_INSTANCE_URL: https://memos.example.com
+    networks: [caddy_default]
+
+networks:
+  caddy_default:
+    external: true
+```
+
+自己用的话，选 SQLite 就挺方便，省得再单独跑一个数据库。这里把容器里的 `/var/opt/memos` 挂载到了当前目录下的 `data`，所以数据库文件就在服务器的 `/opt/docker/memos/data` 里。
+
+这份配置里没有写 `ports`。之前部署 Caddy 时，Docker Compose 已经创建了一个叫 `caddy_default` 的网络。把 Memos 也接入这个网络，Caddy 就能直接通过 `memos:5230` 访问它，不用再把 `5230` 端口映射到宿主机。
+
+如果你的 Caddy 用的是其他网络，记得把配置里两处 `caddy_default` 都换成对应的网络名。
+
+### 2. 启动 Memos
+
+在 `/opt/docker/memos` 目录下执行：
+
+```sh
+docker compose up -d
+```
+
+### 3. 配置反向代理
+
+先把 `memos.example.com` 的 DNS 记录指向服务器，再编辑 Caddy 的配置文件。按照前面那篇文章的目录结构，配置文件在 `/opt/docker/caddy/conf/Caddyfile`。
+
+在文件末尾加上下面这段，域名和前面 `MEMOS_INSTANCE_URL` 里填写的保持一致：
+
+```text
+memos.example.com {
+    reverse_proxy memos:5230
+}
+```
+
+重新加载 Caddy 配置：
+
+```sh
+docker exec caddy caddy reload --config /etc/caddy/Caddyfile
+```
+
+## 第一次使用
+
+现在就可以用自己的域名访问 Memos 了。第一次打开会提示创建管理员账号，建议配置好反向代理后就先把这个账号建好。如果只打算自己用，登录后再到设置里确认一下是否已关闭用户注册。
+
+这次重新装上 Memos，我还发现设置里多了 AI 选项。接入模型后可以做语音转写，也可以让它根据笔记内容推荐标签。这两个功能我还没试，留着之后再折腾。
