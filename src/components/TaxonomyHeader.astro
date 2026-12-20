@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: "分类" | "标签";
+  count: number;
+  postCount: number;
+  icon?: string;
+}
+
+const { title, count, postCount, icon } = Astro.props;
+---
+
+<header class="-mt-[3px] flex min-h-[66px] items-center justify-between gap-2 max-[561px]:min-h-[54px]">
+  <div>
+    <h1 class="m-0 font-serif text-[clamp(22px,3vw,24.8px)] leading-[1.55] font-semibold tracking-[3px] text-heading">
+      {title}
+    </h1>
+    <p class="mt-1 text-[12.5px] tracking-[.06em] text-muted-foreground max-[561px]:text-[12px] max-[561px]:tracking-[.025em] max-[361px]:text-[11.5px] max-[361px]:tracking-normal">
+      共 {count} 个{title}　·　关联 {postCount} 篇文章
+    </p>
+  </div>
+  {icon && (
+    <img
+      src={icon}
+      alt=""
+      width="112"
+      height="82"
+      class="mr-[7px] h-auto w-[89px] shrink-0 max-[561px]:mr-0 max-[561px]:w-[72px] max-[361px]:w-[61px]"
+    />
+  )}
+</header>

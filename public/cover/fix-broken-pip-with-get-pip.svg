@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="linfty-fix-broken-pip-with-get-pip" viewBox="0 0 186 138" fill="none" stroke="var(--illustration-pen,var(--lf-pen))" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg.linfty-fix-broken-pip-with-get-pip{--lf-pen:#4b433b;--lf-butter:#ffdc7c;--lf-gold:#edaf2d}
+    @media (prefers-color-scheme:dark){svg.linfty-fix-broken-pip-with-get-pip{--lf-pen:#e4ded3;--lf-butter:#946b2e;--lf-gold:#ffdb72}}
+  </style>
+  <path d="M42 42l53-24 52 24v58l-52 21-53-21Z" fill="var(--illustration-butter,var(--lf-butter))"/><path d="M42 42l53 22 52-22M95 64v56M68 30l53 23v17"/><path d="M58 73l8 10-8 4m14 3 8 4" stroke-width="4"/><g transform="translate(155 21)"><path d="M0 -10C2 -10 2.4 -5 5 -3.6S10 -2.4 10 0 5 2.4 3.6 5 2.3 10 0 10 -2.4 5 -5 3.6 -10 2.4 -10 0 -5 -2.4 -3.6 -5 -2 -10 0 -10Z" fill="var(--illustration-gold,var(--lf-gold))" stroke="none"/></g>
+</svg>

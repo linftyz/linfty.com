@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { ARTALK_SERVER } from "astro:env/client";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { themeConfig } from "@/config";
 import Copy from "@lucide/astro/icons/copy";
@@ -16,62 +17,70 @@ const friends = entries
 
 const myInfo = [
   { label: "名称", value: site.title },
-  { label: "地址", value: site.url },
+  { label: "地址", value: site.url, mono: true },
   { label: "简介", value: site.description },
-  { label: "头像", value: `${site.url}/favicon.png` },
-  { label: "邮箱", value: email },
+  { label: "头像", value: `${site.url}/`, file: "favicon.png", mono: true },
+  { label: "邮箱", value: email, mono: true },
 ];
-
-const copyText = myInfo.map((row) => `${row.label}：${row.value}`).join("\n");
-
-const need = ["站点名称", "站点地址", "一句话简介", "头像链接"];
+const copyText = myInfo
+  .map(({ label, value, file }) => `${label}：${value}${file ?? ""}`)
+  .join("\n");
 ---
 
 <BaseLayout title="友链" description="常去的一些地方，以及交换友链的方式。">
-  <header class="mb-8">
-    <h1 class="m-0 mb-2 font-serif text-[1.55rem] font-semibold tracking-[3px] text-heading">
-      友链
-    </h1>
-    <p class="text-[0.86rem] leading-[1.85] tracking-[1px] text-muted-foreground">
-      经常会去逛逛的一些网站
-    </p>
+  <header class="-mt-1.25 mb-4.5 flex items-center justify-between gap-2.5 max-[561px]:-mt-0.5 max-[561px]:mb-3.25">
+    <div>
+      <h1 class="m-0 font-serif text-[clamp(22px,3vw,24.8px)] leading-[1.55] font-semibold tracking-[3px] text-heading">
+        友链
+      </h1>
+      <p class="mt-1 text-[13px] leading-[1.75] tracking-[.045em] text-muted-foreground max-[561px]:text-[12.5px] max-[561px]:tracking-wide max-[361px]:text-[12px] max-[361px]:tracking-normal">
+        经常会去逛逛的一些网站
+      </p>
+    </div>
+    <img
+      src="/icons/friends.svg"
+      alt=""
+      width="146"
+      height="102"
+      class="mr-1.75 w-27.75 shrink-0 max-[561px]:mr-0 max-[561px]:w-22.75 max-[361px]:w-19.75"
+    />
   </header>
 
-  <ul class="m-0 grid list-none grid-cols-2 gap-3 p-0 max-[561px]:grid-cols-1">
+  <ul class="m-0 grid list-none grid-cols-2 gap-x-8 gap-y-0.5 p-0 max-[561px]:grid-cols-1 max-[561px]:gap-y-0">
     {friends.map((friend) => (
       <li>
         <a
           href={friend.link}
-          class="group flex h-full gap-3.5 rounded-[4px] border border-border-soft bg-surface p-4 hover:border-accent/45"
+          class="visit flex h-full items-start gap-3.5 rounded-sm py-3.75 max-[561px]:gap-3.25 max-[561px]:py-3.25 max-[361px]:gap-2.75"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
         >
           {friend.avatar ? (
             <img
               src={friend.avatar}
               alt=""
-              width="44"
-              height="44"
+              width="45"
+              height="45"
               loading="lazy"
               decoding="async"
-              class="h-11 w-11 shrink-0 rounded-[3px] border border-border-soft bg-background object-cover"
+              class="avatar object-cover"
             />
           ) : (
             <span
-              class="grid h-11 w-11 shrink-0 place-items-center rounded-[3px] bg-background font-serif text-[1.05rem] text-muted-foreground transition-colors group-hover:bg-border-soft"
+              class="avatar grid place-items-center font-serif text-[17px] text-muted-foreground"
               aria-hidden="true"
             >
               {friend.name.slice(0, 1)}
             </span>
           )}
-          <span class="min-w-0">
-            <span class="block truncate font-serif text-[.98rem] font-semibold tracking-[.06em] text-heading transition-colors group-hover:text-accent">
+          <span class="flex min-w-0 flex-col wrap-anywhere">
+            <span class="name w-fit font-serif text-[17px] leading-[1.55] font-semibold tracking-wide text-heading transition-colors max-[561px]:text-[16.5px]">
               {friend.name}
             </span>
-            <span class="mt-1 block text-[.75rem] leading-[1.7] tracking-[.5px] text-muted-foreground">
+            <span class="mt-0.75 text-[13.5px] leading-[1.65] tracking-[.012em] text-balance max-[561px]:leading-[1.7]">
               {friend.description}
             </span>
-            <span class="mt-1.5 block truncate font-mono text-[.68rem] tracking-[.3px] text-muted-foreground/70">
+            <span class="mt-1 font-mono text-[11px] leading-[1.55] tracking-[.02em] text-muted-foreground max-[561px]:mt-0.5">
               {friend.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
             </span>
           </span>
@@ -80,100 +89,244 @@ const need = ["站点名称", "站点地址", "一句话简介", "头像链接"]
     ))}
   </ul>
 
-  <section class="mt-10 border-t border-dashed border-border-soft pt-8">
-    <h2 class="m-0 mb-2 font-serif text-[1.18rem] font-semibold tracking-[.025em] text-heading">
-      交换友链
+  <section class="exchange">
+    <h2 class="min-h-10 max-[561px]:min-h-11">
+      <span>交换友链</span>
     </h2>
-    <p class="mb-6 max-w-[42em] text-[.88rem] leading-[1.8] text-foreground">
-      欢迎交换友链，可以发邮件给我，或者直接在下方评论。一般情况下，我会在 24
-      小时内处理。以下是本站信息，以及交换友链需要提供的信息。
+    <p class="mt-3 text-[14.5px] leading-[1.9] text-pretty max-[561px]:mt-2.25 max-[561px]:text-[14px]">
+      想交换友链，可以
+      {ARTALK_SERVER && (
+        <>
+          <a href="#message">在下方留言</a>或
+        </>
+      )}
+      <a href={`mailto:${email}`}>发邮件给我</a>
+      。请附上站点名称、网址、一句话简介和头像链接。我一般会在 24 小时内处理。
     </p>
-
-    <div class="grid gap-6 min-[561px]:grid-cols-[1.25fr_1fr]">
-      <div class="rounded-[4px] border border-border-soft bg-surface p-4">
-        <div class="mb-3 flex items-center justify-between">
-          <h3 class="m-0 text-[.8rem] tracking-[1.5px] text-heading">
-            本站信息
-          </h3>
-          <button
-            type="button"
-            data-copy={copyText}
-            class="group/copy flex cursor-pointer items-center gap-1.5 rounded-[3px] border border-border-soft px-2 py-1 text-[.75rem] tracking-[1px] text-muted-foreground transition-colors hover:border-accent/50 hover:text-accent"
-          >
-            <Copy
-              size={12}
-              stroke-width={1.6}
-              class="group-[.is-copied]/copy:hidden"
-            />
-            <Check
-              size={12}
-              stroke-width={1.6}
-              class="hidden group-[.is-copied]/copy:block"
-            />
-            <span class="group-[.is-copied]/copy:hidden">复制</span>
-            <span class="hidden group-[.is-copied]/copy:inline">已复制</span>
-          </button>
-        </div>
-        <dl class="m-0 grid grid-cols-[2.6rem_1fr] gap-x-2 gap-y-2 text-[.78rem] leading-[1.6]">
-          {myInfo.map((row) => (
-            <>
-              <dt class="tracking-[1px] text-muted-foreground">{row.label}</dt>
-              <dd class="m-0 break-words font-mono text-[.75rem] text-foreground">
-                {row.value}
-              </dd>
-            </>
-          ))}
-        </dl>
-      </div>
-
-      <div class="rounded-[4px] border border-border-soft bg-surface p-4">
-        <h3 class="m-0 mb-3 text-[.8rem] tracking-[1.5px] text-heading">
-          需要提供
-        </h3>
-        <ol class="m-0 list-none p-0">
-          {need.map((item, i) => (
-            <li class="flex items-baseline gap-2.5 py-1 text-[.78rem] leading-[1.6] text-foreground">
-              <span class="font-mono text-[.68rem] text-muted-foreground/60">
-                {i + 1}
-              </span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <div class="postcard">
+      <dl
+        aria-label="本站信息"
+        class="row-span-2 m-0 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-5 gap-y-1.75 text-[13.5px] leading-[1.65] max-[561px]:gap-x-3 max-[561px]:gap-y-2 max-[561px]:text-[13px] max-[361px]:gap-x-2.5"
+      >
+        {myInfo.map(({ label, value, mono, file }) => (
+          <>
+            <dt class="tracking-[.04em] text-muted-foreground">{label}</dt>
+            <dd
+              class:list={[
+                "m-0 wrap-anywhere",
+                mono && "font-mono text-[12.5px] max-[361px]:text-[12px]",
+              ]}
+            >
+              {value}
+              {file && (
+                <>
+                  <wbr />
+                  {file}
+                </>
+              )}
+            </dd>
+          </>
+        ))}
+      </dl>
+      <img
+        class="stamp"
+        src="/icons/stamp.svg"
+        alt=""
+        width="116"
+        height="82"
+      />
+      <button
+        type="button"
+        data-copy={copyText}
+        aria-live="polite"
+        class="group/copy -mr-0.5 -mb-2 inline-flex min-h-10 min-w-26.25 cursor-pointer items-center justify-center gap-1.5 self-end justify-self-end px-0.5 text-[13px] leading-[1.4] tracking-wide whitespace-nowrap text-accent-strong underline-offset-4 hover:underline max-[561px]:m-0 max-[561px]:min-h-11 max-[561px]:min-w-25.5 max-[561px]:text-[12.5px]"
+      >
+        <Copy
+          size={15}
+          stroke-width={1.6}
+          class="group-[.is-copied]/copy:hidden"
+        />
+        <Check
+          size={15}
+          stroke-width={1.6}
+          class="hidden group-[.is-copied]/copy:block"
+        />
+        <span>复制本站信息</span>
+      </button>
     </div>
-
-    <p class="mt-5 text-[.82rem] leading-[1.9] tracking-[.5px] text-muted-foreground">
+    <p class="mt-4 text-[13.5px] leading-[1.9] text-balance text-muted-foreground">
       如果能顺手把本站放到你的友链里就更好了。
     </p>
   </section>
 
-  <section class="mt-10 border-t border-dashed border-border-soft pt-8">
-    <h2 class="m-0 mb-6 font-serif text-[1.18rem] font-semibold tracking-[.025em] text-heading">
-      留言
-    </h2>
-    <Comments />
-  </section>
+  {ARTALK_SERVER && (
+    <section id="message" class="scroll-mt-3">
+      <h2>
+        <span>留言</span>
+      </h2>
+      <Comments />
+    </section>
+  )}
 </BaseLayout>
+
+<style>
+  .avatar {
+    flex: none;
+    width: 45px;
+    height: 45px;
+    margin-top: 3px;
+    border: 1px solid var(--border-soft);
+    border-radius: 5px;
+    background: var(--background);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .avatar {
+      transition: transform 0.22s ease;
+    }
+    .visit:is(:hover, :focus-visible) .avatar {
+      transform: translateY(-2px);
+    }
+  }
+  .exchange a {
+    color: var(--accent-strong);
+    white-space: nowrap;
+    text-decoration: underline 1px var(--border);
+    text-underline-offset: 4px;
+  }
+  .visit:is(:hover, :focus-visible) .name,
+  .exchange a:is(:hover, :focus-visible) {
+    color: var(--accent-strong);
+    text-decoration: underline 1px var(--accent);
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: none;
+  }
+  section {
+    margin-top: 32px;
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font: 600 19px/1.55 var(--font-serif);
+    letter-spacing: 0.035em;
+    color: var(--heading);
+  }
+  h2::after {
+    content: "";
+    flex: 1;
+    border-top: 1px dashed var(--border-soft);
+  }
+  h2 span {
+    position: relative;
+    isolation: isolate;
+  }
+  h2 span::before {
+    content: "";
+    position: absolute;
+    inset: auto -5px 0 -4px;
+    height: 10px;
+    z-index: -1;
+    background: light-dark(#ffda7a, #946b2e);
+    opacity: 0.8;
+    clip-path: polygon(3% 33%, 40% 20%, 94% 25%, 99% 75%, 50% 80%, 6% 100%);
+  }
+  #message h2 span::before {
+    background: light-dark(#c7dfd2, #39625b);
+  }
+  #message :global(#atk-comments) {
+    margin-top: 16px;
+  }
+  .postcard {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    margin-top: 18px;
+    padding: 20px 22px;
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--background) 70%, var(--card));
+  }
+  .stamp {
+    width: 102px;
+    place-self: start end;
+    margin: -7px -6px 0 0;
+  }
+  section + :global(footer) {
+    margin-top: 38px;
+  }
+  @media (max-width: 560px) {
+    .avatar {
+      width: 44px;
+      height: 44px;
+    }
+    section {
+      margin-top: 25px;
+    }
+    h2 {
+      gap: 14px;
+      font-size: 18px;
+    }
+    .postcard {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 5px;
+      margin-top: 16px;
+      padding: 16px 14px 5px;
+    }
+    .stamp {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: clamp(54px, 100vw - 267px, 82px);
+      margin: 0;
+    }
+    section + :global(footer) {
+      margin-top: 30px;
+    }
+  }
+  @media (max-width: 360px) {
+    .postcard {
+      padding-inline: 11px;
+    }
+    .stamp {
+      right: 5px;
+    }
+  }
+</style>
 
 <script>
   document.addEventListener("astro:page-load", () => {
-    document.querySelectorAll<HTMLElement>("[data-copy]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const text = btn.dataset.copy ?? "";
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          ta.remove();
-        }
-        btn.classList.add("is-copied");
-        setTimeout(() => btn.classList.remove("is-copied"), 1600);
-      });
+    const button = document.querySelector<HTMLButtonElement>(
+      ".postcard [data-copy]",
+    );
+    const label = button?.querySelector("span");
+    const info = document.querySelector(".postcard dl");
+    if (!button || !label || !info) return;
+
+    const initial = label.textContent;
+    let timer: number;
+    button.addEventListener("click", async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        button.classList.add("is-copied");
+        label.textContent = "已复制";
+      } catch {
+        button.classList.remove("is-copied");
+        label.textContent = "请手动复制";
+        const range = document.createRange();
+        range.selectNodeContents(info);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+      }
+      timer = window.setTimeout(() => {
+        button.classList.remove("is-copied");
+        label.textContent = initial;
+      }, 1800);
     });
   });
 </script>

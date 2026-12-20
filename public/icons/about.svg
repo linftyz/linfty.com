@@ -1,0 +1,28 @@
+<svg class="linfty-desk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 114" fill="none" stroke="var(--illustration-pen,var(--lf-pen))" stroke-width="2.65" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .linfty-desk{--lf-pen:#4b433b;--lf-paper:#fffdf6;--lf-mint:#c7dfd2;--lf-sun:#ffda7a;--lf-gold:#edaf2d;--lf-peach:#f3af89;--lf-shade:#8fb7a4}
+    @media(prefers-color-scheme:dark){.linfty-desk{--lf-pen:#e4ded3;--lf-paper:#373632;--lf-mint:#39625b;--lf-sun:#946b2e;--lf-gold:#ffdb72;--lf-peach:#e89477;--lf-shade:#294e47}}
+  </style>
+  <path d="M10 97Q65 95 155 97m-126 6h14m79 0h20" stroke-width="2.15"/>
+  <g transform="rotate(-5 73 44)">
+    <path d="M43 85Q41 72 48 64C34 57 35 41 42 31L44 12Q45 7 50 10L64 21Q73 19 82 22L99 12Q104 9 104 15L105 37Q113 60 96 66L100 89Z" fill="var(--illustration-sun,var(--lf-sun))"/>
+    <path d="m48 25 1-8 6 6m39 2 6-6v10" fill="var(--lf-peach)" stroke="none"/>
+    <path d="m66 21 .5 6m7-7 .2 6m7-5-.5 5M45 42l-7-1m7 6-8 1m64-5 7-2m-7 7 7 1" stroke-width="2"/>
+    <path d="M56 40v3m33-3v3" stroke-width="4.5"/>
+    <path d="M67 46q3 5 6 0 3 5 6 0" stroke-width="2.1"/>
+    <path d="M51 49l5 1m33 0 5-1" stroke="var(--lf-peach)" stroke-width="5"/>
+  </g>
+  <path d="M39 93Q30 89 27 80C24 69 10 72 14 83Q19 98 42 96" fill="var(--lf-sun)"/>
+  <path d="M21 86 16 89m13 2-3 4" stroke-width="2"/>
+  <path d="M49 88H119L127 93Q128 97 123 97H45Q40 96 43 91Z" fill="var(--lf-shade)"/>
+  <path d="M46 87C41 82 43 75 50 75Q61 74 62 86Q62 90 55 90H49Z" fill="var(--lf-sun)"/>
+  <path d="m50 86 1 3m4-4 1 4" stroke-width="1.65"/>
+  <path d="M57 58Q56 54 61 54L127 52Q132 52 130 58L122 90 66 91Z" fill="var(--illustration-mint,var(--lf-mint))"/>
+  <path d="m64 60 1 6m4-7 12-.5" stroke="var(--lf-paper)" stroke-width="2.4"/>
+  <path d="m88 69-5 4 5 4m12-9 5 4-5 4m-8 3 4-12" stroke-width="2.35"/>
+  <path d="M151 77Q163 76 161 84Q160 89 151 89"/>
+  <path d="M132 73Q141 72 154 73L152 91Q152 97 143 97Q134 97 134 91Z" fill="var(--lf-peach)"/>
+  <path d="M136 52c-6 7 7 9 1 15m10-12c-5 5 5 7 0 12" stroke-width="2.1"/>
+  <path d="M21 32l-7-2m12-6-4-6m89 16 6-6" stroke-width="2.35"/>
+  <path d="M133 10Q135 22 145 23Q135 25 133 36Q131 25 121 23Q131 21 133 10ZM22 46Q23 53 30 54Q23 55 22 62Q21 55 14 54Q21 53 22 46Z" stroke="var(--lf-gold)" fill="var(--lf-gold)" stroke-width="1.25"/>
+</svg>

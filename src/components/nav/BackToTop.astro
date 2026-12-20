@@ -1,0 +1,101 @@
+---
+interface Props {
+  variant: "desktop" | "mobile";
+}
+
+const { variant } = Astro.props;
+---
+
+<button
+  type="button"
+  aria-label="回到顶部"
+  title="回到顶部"
+  hidden
+  class:list={[
+    "back-to-top relative flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg",
+    variant === "mobile" && "-mr-2 -ml-3",
+  ]}
+>
+  <svg
+    class="arrow"
+    aria-hidden="true"
+    width={variant === "desktop" ? 26 : 25}
+    viewBox="0 0 32 32"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  >
+    <g transform="rotate(-5 14 17)">
+      <path
+        d="M3.4 15.5Q7.2 10.8 12.6 5.1Q14 3.6 15.5 5.2L24 15Q25.4 17 23.1 17L17.8 16.8L17.6 26.2Q17.6 28.2 15.8 28.1L11.9 28Q10.2 28 10.3 26.1L10.6 16.6L4.1 17Q2.3 17.1 3.4 15.5Z"
+        class="fill-[#ffdc7c] stroke-[#4b433b] dark:fill-[#946b2e] dark:stroke-[#e4ded3]"
+        stroke-width="1.85"
+      />
+      <path
+        d="M8.5 13.4l4.2-4.6"
+        class="stroke-[#fffdf6] dark:stroke-[#373632]"
+        stroke-width="1.9"
+      />
+    </g>
+    <path
+      d="M25.8 2Q26.5 6 30 6.7Q26.2 7.7 25.8 11Q25 7.7 21.4 6.7Q25.2 5.8 25.8 2Z"
+      class="fill-current stroke-current text-[#edaf2d] dark:text-[#ffdb72]"
+      stroke-width="1.2"
+    />
+  </svg>
+  {variant === "desktop" && (
+    <svg
+      aria-hidden="true"
+      class="pointer-events-none absolute top-[35px] left-[21px] text-[#4a6452] dark:text-[#a4baae]"
+      width="33"
+      viewBox="0 0 33 14"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.3"
+      stroke-linecap="round"
+      stroke-dasharray="2.6 3.8"
+    >
+      <path d="M1 1Q4 12 14 11T27 7" />
+    </svg>
+  )}
+</button>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .arrow {
+      transition: transform 0.24s ease-out;
+    }
+    button:is(:hover, :focus-visible) .arrow {
+      transform: translateY(-3px);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const buttons =
+      document.querySelectorAll<HTMLButtonElement>(".back-to-top");
+    const sync = () => {
+      const hidden = window.scrollY < 320;
+      for (const button of buttons) {
+        if (button.hidden !== hidden) button.hidden = hidden;
+      }
+    };
+    const goToTop = () => {
+      document.querySelector("main")?.focus({ preventScroll: true });
+      window.scrollTo({
+        top: 0,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    };
+    for (const button of buttons) button.addEventListener("click", goToTop);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    document.addEventListener(
+      "astro:before-swap",
+      () => window.removeEventListener("scroll", sync),
+      { once: true },
+    );
+  });
+</script>

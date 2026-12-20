@@ -1,7 +1,9 @@
 ---
 import type { MarkdownHeading } from "astro";
+import List from "@lucide/astro/icons/list";
+import ChevronDown from "@lucide/astro/icons/chevron-down";
 
-export interface TocProps {
+interface Props {
   headings: MarkdownHeading[];
 }
 
@@ -11,15 +13,19 @@ const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
 {items.length > 1 && (
   <details
-    class="my-7 border-l-2 border-border-soft py-1 pl-4.5"
-    open={items.length >= 5}
+    id="post-toc"
+    class="group mt-6 mb-[26px] border-y border-dashed border-border max-[560px]:mt-[21px] max-[560px]:mb-[23px]"
   >
-    <summary
-      class="cursor-pointer list-none text-[.75rem] tracking-[3px] text-muted-foreground transition-colors hover:text-accent [&::-webkit-details-marker]:hidden"
-    >
+    <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 text-[.8125rem] tracking-[.04em] text-muted-foreground transition-colors hover:text-accent [&::-webkit-details-marker]:hidden">
+      <List size={16} aria-hidden="true" />
       目录 · {items.length} 节
+      <ChevronDown
+        size={14}
+        class="ml-auto group-open:rotate-180"
+        aria-hidden="true"
+      />
     </summary>
-    <ul class="mt-2.5 grid list-none gap-0.5 p-0">
+    <ul class="mb-3 ml-6 grid list-none gap-0.5 p-0 max-[560px]:ml-0">
       {items.map((h) => (
         <li>
           <a

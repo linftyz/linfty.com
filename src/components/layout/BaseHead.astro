@@ -19,7 +19,6 @@ const pageTitle = title ? `${title} · ${site.title}` : site.title;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageUrl = new URL(ogImage, Astro.site);
-/** og.png 固定 1200×630；文章 cover 是外链，尺寸未知就不声明 */
 const isDefaultOgImage = ogImage === "/og.png";
 ---
 

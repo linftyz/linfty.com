@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import PageHeader from "@/components/PageHeader.astro";
+import TaxonomyHeader from "@/components/TaxonomyHeader.astro";
 import { getPosts, getTaxonomies } from "@/lib/posts";
 
 const [posts, { categories }] = await Promise.all([
@@ -25,34 +25,74 @@ const list = [...categories.values()]
 ---
 
 <BaseLayout title="分类" description="所有文章的分类列表">
-  <PageHeader
+  <TaxonomyHeader
     title="分类"
-    stats={[`共 ${list.length} 个分类`, `关联 ${posts.length} 篇文章`]}
+    count={list.length}
+    postCount={posts.length}
+    icon="/icons/categories.svg"
   />
 
-  <ul class="m-0 list-none p-0">
-    {list.map(({ category, count }) => (
-      <li class="border-b border-dashed border-border-soft py-[17px] first:pt-0">
-        <div class="flex flex-wrap items-baseline justify-between gap-x-[11px]">
-          <h2 class="m-0 font-serif text-[1.08rem] font-semibold leading-[1.6]">
-            <a
-              href={`/categories/${category.id}`}
-              class="border-b border-border tracking-[.025em] text-heading transition-colors hover:border-accent hover:text-accent"
-            >
-              {category.data.name}
-            </a>
-          </h2>
-          <span class="text-[.75rem] tracking-[1px] text-muted-foreground">
-            {count} 篇
-          </span>
-        </div>
-
-        {category.data.description && (
-          <p class="mt-2 text-[.88rem] leading-[1.8] text-muted-foreground">
-            {category.data.description}
-          </p>
-        )}
+  <ul class="mt-4 list-none p-0 max-[561px]:mt-3">
+    {list.map(({ category: { id, data }, count }) => (
+      <li>
+        <a
+          href={`/categories/${id}`}
+          class="flex items-center gap-[17px] py-4 max-[561px]:gap-[11px] max-[561px]:py-[15px] max-[361px]:gap-[9px]"
+        >
+          {data.icon && (
+            <img
+              src={data.icon}
+              alt=""
+              width="112"
+              height="82"
+              class="h-auto w-[78px] shrink-0 max-[561px]:w-[58px] max-[361px]:w-[48px]"
+            />
+          )}
+          <div class="min-w-0 flex-1 wrap-anywhere">
+            <div class="flex items-baseline gap-3.5 max-[561px]:gap-2.5">
+              <h2 class="m-0 font-serif text-[18px] leading-[1.55] font-semibold tracking-[.025em] text-heading max-[561px]:text-[17px]">
+                {data.name}
+              </h2>
+              <span class="flex-1 self-center border-t border-dashed border-border-soft"></span>
+              <span class="text-[12.5px] tracking-[.03em] whitespace-nowrap text-muted-foreground tabular-nums max-[561px]:text-[12px]">
+                {count} 篇
+              </span>
+            </div>
+            {data.description && (
+              <p class="mt-1.25 text-[14px] leading-[1.75] text-pretty text-foreground max-[561px]:text-[13.5px] max-[561px]:text-balance">
+                {data.description}
+              </p>
+            )}
+          </div>
+        </a>
       </li>
     ))}
   </ul>
 </BaseLayout>
+
+<style>
+  a:is(:hover, :focus-visible) h2 {
+    color: var(--accent-strong);
+    text-decoration: underline 1px var(--accent);
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    img {
+      transition: transform 0.25s ease;
+    }
+
+    a:is(:hover, :focus-visible) img {
+      transform: translateY(-2px) rotate(-3deg);
+    }
+  }
+
+  ul + :global(footer) {
+    margin-top: 30px;
+
+    @media (width <= 560px) {
+      margin-top: 22px;
+    }
+  }
+</style>

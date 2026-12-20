@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="linfty-my-app-2025" viewBox="0 0 186 138" fill="none" stroke="var(--illustration-pen,var(--lf-pen))" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg.linfty-my-app-2025{--lf-pen:#4b433b;--lf-paper:#fffdf6;--lf-sky:#c6ddec;--lf-gold:#edaf2d}
+    @media (prefers-color-scheme:dark){svg.linfty-my-app-2025{--lf-pen:#e4ded3;--lf-paper:#373632;--lf-sky:#435d72;--lf-gold:#ffdb72}}
+  </style>
+  <g transform="rotate(-3 90 70)"><rect x="38" y="22" width="110" height="76" rx="11" fill="var(--illustration-sky,var(--lf-sky))"/><path d="M23 98H163Q161 110 147 110H39Q25 110 23 98Z" fill="var(--illustration-paper,var(--lf-paper))"/><path d="M71 50v9m29-9v9m-17-17-7 26h10m-15 6q17 11 35-1"/></g><g transform="translate(152 34)"><path d="M0 -10C2 -10 2.4 -5 5 -3.6S10 -2.4 10 0 5 2.4 3.6 5 2.3 10 0 10 -2.4 5 -5 3.6 -10 2.4 -10 0 -5 -2.4 -3.6 -5 -2 -10 0 -10Z" fill="var(--illustration-gold,var(--lf-gold))" stroke="none"/></g>
+</svg>

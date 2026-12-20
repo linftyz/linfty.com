@@ -4,7 +4,7 @@ import ArrowLeft from "@lucide/astro/icons/arrow-left";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import PostCard from "@/components/post/PostCard.astro";
-import { getPosts, getTaxonomies, readingTime } from "@/lib/posts";
+import { getPosts, getTaxonomies } from "@/lib/posts";
 
 export const getStaticPaths = (async () => {
   const [posts, { categories }] = await Promise.all([
@@ -28,7 +28,7 @@ const { category, posts } = Astro.props;
 <BaseLayout
   title={`分类：${category.data.name}`}
   description={
-    category.data.description || `「${category.data.name} 分类下的文章。`
+    category.data.description || `「${category.data.name}」分类下的文章。`
   }
   noindex={posts.length === 0}
 >
@@ -47,11 +47,10 @@ const { category, posts } = Astro.props;
       {posts.map((post) => (
         <PostCard
           title={post.data.title}
-          href={`/posts/${post.id}`}
+          postId={post.id}
+          cover={post.data.cover}
           date={post.data.date}
           excerpt={post.data.description}
-          readingTime={readingTime(post.body ?? "")}
-          cover={post.data.cover}
         />
       ))}
     </ul>

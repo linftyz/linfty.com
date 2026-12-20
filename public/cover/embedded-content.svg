@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="linfty-embedded-content" viewBox="0 0 186 138" fill="none" stroke="var(--illustration-pen,var(--lf-pen))" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg.linfty-embedded-content{--lf-pen:#4b433b;--lf-paper:#fffdf6;--lf-mint:#c6ded2;--lf-gold:#edaf2d}
+    @media (prefers-color-scheme:dark){svg.linfty-embedded-content{--lf-pen:#e4ded3;--lf-paper:#373632;--lf-mint:#39625b;--lf-gold:#ffdb72}}
+  </style>
+  <g transform="rotate(-8 96 70)"><rect x="35" y="29" width="112" height="76" rx="16" fill="var(--illustration-mint,var(--lf-mint))"/><path d="M80 49Q76 48 76 54V82Q76 87 81 84L107 69Q110 67 106 64Z" fill="var(--illustration-paper,var(--lf-paper))"/></g><path d="M137 89l8-8q14-14 24-3t-3 23l-8 7m-3-12-10 10q-13 13-23 3t3-23l6-6m4 17 20-17" stroke-width="5"/><g transform="translate(34 23)"><path d="M0 -10C2 -10 2.4 -5 5 -3.6S10 -2.4 10 0 5 2.4 3.6 5 2.3 10 0 10 -2.4 5 -5 3.6 -10 2.4 -10 0 -5 -2.4 -3.6 -5 -2 -10 0 -10Z" fill="var(--illustration-gold,var(--lf-gold))" stroke="none"/></g>
+</svg>

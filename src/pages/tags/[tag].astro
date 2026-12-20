@@ -4,12 +4,7 @@ import ArrowLeft from "@lucide/astro/icons/arrow-left";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHeader from "@/components/PageHeader.astro";
 import PostCard from "@/components/post/PostCard.astro";
-import {
-  categoryName,
-  getPosts,
-  getTaxonomies,
-  readingTime,
-} from "@/lib/posts";
+import { categoryName, getPosts, getTaxonomies } from "@/lib/posts";
 
 export const getStaticPaths = (async () => {
   const [posts, { tags }] = await Promise.all([getPosts(), getTaxonomies()]);
@@ -46,15 +41,14 @@ const { categories } = await getTaxonomies();
     {posts.map((post) => (
       <PostCard
         title={post.data.title}
-        href={`/posts/${post.id}`}
+        postId={post.id}
+        cover={post.data.cover}
         date={post.data.date}
         category={categoryName(post, categories)}
         categoryHref={
           post.data.category && `/categories/${post.data.category.id}`
         }
         excerpt={post.data.description}
-        readingTime={readingTime(post.body ?? "")}
-        cover={post.data.cover}
       />
     ))}
   </ul>

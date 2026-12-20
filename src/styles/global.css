@@ -34,7 +34,7 @@
 
   /* 切主题时停掉颜色过渡，否则文字会慢半拍 */
   .theming,
-  .theming *,
+  .theming *:not(.theme-toggle svg, .theme-toggle svg *),
   .theming *::before,
   .theming *::after {
     transition-property: none !important;

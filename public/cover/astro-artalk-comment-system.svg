@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="linfty-astro-artalk-comment-system" viewBox="0 0 186 138" fill="none" stroke="var(--illustration-pen,var(--lf-pen))" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg.linfty-astro-artalk-comment-system{--lf-pen:#4b433b;--lf-paper:#fffdf6;--lf-butter:#ffdc7c}
+    @media (prefers-color-scheme:dark){svg.linfty-astro-artalk-comment-system{--lf-pen:#e4ded3;--lf-paper:#373632;--lf-butter:#946b2e}}
+  </style>
+  <path d="M40 78L73 23Q80 10 88 23L120 78 80 65Z" fill="var(--illustration-butter,var(--lf-butter))"/><path d="M60 85q17 15 37 0-16 9-18 27-5-19-19-27Z" fill="var(--illustration-butter,var(--lf-butter))"/><path fill="var(--illustration-paper,var(--lf-paper))" d="M124 47q41 0 40 27t-32 26l-17 12 1-12q-30-5-30-27t38-26Z"/><path d="M110 73h.2m12 0h.2m12 0h.2" stroke-width="6"/>
+</svg>

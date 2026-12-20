@@ -1,30 +1,292 @@
 ---
-import Moon from "@lucide/astro/icons/moon";
-import Sun from "@lucide/astro/icons/sun";
+interface Props {
+  variant: "sidebar" | "mobile";
+}
+
+const { variant } = Astro.props;
 ---
 
 <button
   type="button"
-  class="theme-toggle inline-flex cursor-pointer items-center border-0 bg-transparent p-2 text-muted-foreground transition-colors hover:text-accent"
-  aria-label="切换主题"
+  class="theme-toggle"
+  aria-label="深色模式"
+  role="switch"
+  aria-checked="false"
 >
-  <Moon size={18} stroke-width={1.5} class="block dark:hidden" />
-  <Sun size={18} stroke-width={1.5} class="hidden dark:block" />
+  {variant === "mobile" ? (
+    <svg
+      class="ridge"
+      viewBox="0 0 76 32"
+      fill="none"
+      aria-hidden="true"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <g class="stars" fill="#ffe4a1">
+        <path d="M50 4Q50.5 7.5 53.8 8Q50.5 8.4 50 12Q49.5 8.4 46.2 8Q49.5 7.5 50 4Z" />
+        <circle cx="60" cy="12.4" r="1.1" />
+        <circle cx="39" cy="6" r=".85" />
+      </g>
+      <circle
+        class="sun"
+        r="11"
+        fill="#f4b83f"
+        stroke="#dc9a2e"
+        stroke-width=".65"
+      />
+      <path
+        class="moon"
+        fill="#ffe4a1"
+        d="M1-10.5A10.8 10.8 0 1 0 10.5 2Q5 4 .8-.7T1-10.5Z"
+      />
+      <g class="land" stroke="var(--line)" stroke-width="1.35">
+        <path
+          d="M-1 24Q13 13 26 18T45 23Q54 18 61 19T78 23V35H-1Z"
+          fill="var(--far)"
+        />
+        <path
+          class="near"
+          d="M-2 28Q10 22 23 25T46 24Q61 16 79 26V36H-2Z"
+          fill="var(--near)"
+        />
+        <path class="bird" d="M19 11Q21 10 23 12Q23.5 9 27 8.5" />
+      </g>
+    </svg>
+  ) : (
+    <>
+      <svg
+        class="hills"
+        aria-hidden="true"
+        viewBox="0 0 140 57"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.34"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <defs>
+          <clipPath id="theme-horizon">
+            <path d="M0 0H140V46L137 44L106 26Q101 23 95 27Q76 42 62 40L38 30Q32 27 26 31Q14 38 3 44L0 46Z" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#theme-horizon)">
+          <g class="day">
+            <circle cx="80" cy="19.5" r="13" fill="#f3c763" stroke="none" />
+            <path d="M97 12l3-5m1 10 6-2" />
+          </g>
+          <g class="night" fill="#ffdd87" stroke="none">
+            <path
+              transform="translate(67 18)"
+              d="M-3-12a13 13 0 1 0 17 16A13 13 0 0 1-3-12Z"
+            />
+            <path
+              transform="translate(97 11) scale(.4)"
+              d="M0 -10C2 -10 2.4 -5 5 -3.6S10 -2.4 10 0 5 2.4 3.6 5 2.3 10 0 10 -2.4 5 -5 3.6 -10 2.4 -10 0 -5 -2.4 -3.6 -5 -2 -10 0 -10Z"
+            />
+            <path
+              transform="translate(43 25) scale(.28)"
+              d="M0 -10C2 -10 2.4 -5 5 -3.6S10 -2.4 10 0 5 2.4 3.6 5 2.3 10 0 10 -2.4 5 -5 3.6 -10 2.4 -10 0 -5 -2.4 -3.6 -5 -2 -10 0 -10Z"
+            />
+            <circle cx="112" cy="21" r="1.15" />
+            <circle cx="55" cy="5" r=".9" />
+          </g>
+        </g>
+        <path
+          d="M3 44 Q13 38 26 31 Q32 27 38 30 L66 42 Q78 39 94 28 Q101 22 106 26 L137 44 V52H3Z"
+          fill="var(--hill)"
+          stroke="none"
+        />
+        <path d="M3 44 Q14 38 26 31 Q32 27 38 30 C53 36 61 42 78 44 M62 40 Q76 42 95 27 Q101 23 106 26 L137 44 M6 48 Q18 40 36 42 Q53 44 59 48 M50 48 C71 48 92 36 110 39 Q127 42 135 48 M3 52H137" />
+        <path
+          d="M18 35V31M14 31 18 21 22 31Z M115 40V35 M110 35 115 22 120 35Z M125 43V39M122 39 125 31 128 39Z"
+          fill="var(--background)"
+        />
+        <path
+          class="bird"
+          d="M30 13 Q34 12 36 15 Q37 11 41 10 M46 20Q48 19 50 21Q51 18 54 18"
+        />
+      </svg>
+      <span class="hint" aria-hidden="true">
+        切换主题
+      </span>
+    </>
+  )}
 </button>
 
+<style>
+  .theme-toggle {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #486453;
+    cursor: pointer;
+  }
+  .theme-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .hint {
+    position: absolute;
+    top: 100%;
+    right: 4px;
+    visibility: hidden;
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+  .theme-toggle:is(:hover, :focus-visible) .hint {
+    visibility: visible;
+  }
+  .hills {
+    width: 140px;
+    --hill: #e0e6d7;
+  }
+  :global(.dark) .hills {
+    color: #bfcebc;
+    --hill: #394940;
+  }
+  .day,
+  .night {
+    transform-origin: 70px 104px;
+  }
+  .night,
+  .moon,
+  .stars,
+  :global(.dark) .day,
+  :global(.dark) .sun,
+  :global(.dark) .bird {
+    opacity: 0;
+  }
+  :global(.dark) .night,
+  :global(.dark) .moon,
+  :global(.dark) .stars {
+    opacity: 1;
+  }
+  .night {
+    transform: rotate(-41deg) translateY(45px);
+  }
+  :global(.dark) .day {
+    transform: rotate(34deg) translateY(32px);
+  }
+  :global(.dark) .night {
+    transform: none;
+  }
+  .ridge {
+    --line: #4a6452;
+    --far: #dce5d0;
+    --near: #b2c8af;
+    width: 76px;
+    height: 32px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #fbf0d8;
+    outline: 1px solid #67543066;
+    outline-offset: -1px;
+  }
+  :global(.dark) .ridge {
+    --line: #a4baae;
+    --far: #354e53;
+    --near: #2b433e;
+    background: #253444;
+    outline-color: #b4c7be80;
+  }
+  .sun {
+    transform: translate(54px, 16px);
+  }
+  :global(.dark) .sun {
+    transform: translate(44px, 36px);
+  }
+  .moon {
+    transform: translate(31px, 36px) scale(1.01852);
+  }
+  :global(.dark) .moon {
+    transform: translate(20px, 13px) scale(1.01852);
+  }
+  .near {
+    transform: translateY(2px);
+  }
+  @media (width <= 365px) {
+    .ridge {
+      width: 64px;
+      height: 28px;
+    }
+    .bird {
+      display: none;
+    }
+  }
+  @media (width > 540px) {
+    .ridge {
+      width: 90px;
+      height: 38px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .day,
+    .night {
+      transition:
+        transform 0.53s cubic-bezier(0.25, 0.76, 0.3, 1),
+        opacity 0.38s;
+    }
+    .sun,
+    .moon {
+      transition:
+        transform 0.52s cubic-bezier(0.3, 0.12, 0.16, 1),
+        opacity 0.33s;
+    }
+    .bird,
+    .stars {
+      transition: opacity 0.21s;
+    }
+    .ridge {
+      transition:
+        background-color 0.38s,
+        outline-color 0.38s;
+    }
+    .land,
+    .land path {
+      transition:
+        stroke 0.32s,
+        fill 0.32s;
+    }
+  }
+</style>
+
 <script>
-  document.addEventListener("astro:page-load", () => {
-    document.querySelectorAll(".theme-toggle").forEach((button) => {
+  function initThemeToggle() {
+    const root = document.documentElement;
+    const buttons =
+      document.querySelectorAll<HTMLButtonElement>(".theme-toggle");
+    function syncButtons() {
+      const dark = root.classList.contains("dark");
+      for (const button of buttons) {
+        button.setAttribute("aria-checked", String(dark));
+        const hint = button.querySelector(".hint");
+        if (hint) hint.textContent = dark ? "切换到浅色模式" : "切换到深色模式";
+      }
+    }
+    syncButtons();
+    buttons.forEach((button) => {
       button.addEventListener("click", () => {
         // 换色是瞬时的，但 color 有过渡，不禁用会闪一下旧色
-        const root = document.documentElement;
         root.classList.add("theming");
         const isDark = root.classList.toggle("dark");
+        syncButtons();
         localStorage.setItem("theme", isDark ? "dark" : "light");
+        document
+          .querySelector('meta[name="theme-color"]')
+          ?.setAttribute("content", isDark ? "#1c1b19" : "#f6f5f2");
+        document.dispatchEvent(new Event("theme-change"));
         requestAnimationFrame(() => {
           requestAnimationFrame(() => root.classList.remove("theming"));
         });
       });
     });
-  });
+  }
+
+  initThemeToggle();
+  document.addEventListener("astro:after-swap", initThemeToggle);
 </script>

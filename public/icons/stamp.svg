@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="linfty-paw-stamp" viewBox="0 0 116 82" fill="none" stroke="var(--illustration-pen,var(--lf-pen))" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg.linfty-paw-stamp{--lf-pen:#574a40;--lf-paper:#fffdf6;--lf-mint:#c7dfd2;--lf-peach:#f3a580;--lf-ink:#94745e}
+    @media(prefers-color-scheme:dark){svg.linfty-paw-stamp{--lf-pen:#e4ded3;--lf-paper:#373632;--lf-mint:#39625b;--lf-peach:#df8966;--lf-ink:#ceb49b}}
+  </style>
+  <g transform="rotate(9 79 40)">
+    <path fill="var(--illustration-paper,var(--lf-paper))" d="M52 9h5q4 7 8 0h4q4 7 8 0h4q4 7 8 0h4q4 7 8 0h5v6q-7 4 0 8v4q-7 4 0 8v4q-7 4 0 8v4q-7 4 0 8v4q-7 4 0 8v2h-5q-4-7-8 0h-4q-4-7-8 0h-4q-4-7-8 0h-4q-4-7-8 0h-5v-2q7-4 0-8v-4q7-4 0-8v-4q7-4 0-8v-4q7-4 0-8v-4q7-4 0-8Z"/>
+    <path d="M60 18 98 17 97 65 61 64Z" fill="var(--illustration-mint,var(--lf-mint))" stroke-width="1.6"/>
+    <g transform="rotate(-18 79 41)" fill="var(--illustration-peach,var(--lf-peach))" stroke-width="1.7">
+      <path d="M70 47C72 44 74 38 79 38Q84 38 89 47C93 56 86 56 81 54Q79 53 76 54C68 57 66 52 70 47Z"/>
+      <ellipse cx="66.8" cy="38" rx="3.1" ry="4.4" transform="rotate(-23 67 38)"/>
+      <ellipse cx="74.2" cy="31" rx="3.4" ry="4.8"/>
+      <ellipse cx="83.5" cy="30.5" rx="3.4" ry="4.9"/>
+      <ellipse cx="91" cy="37" rx="3.1" ry="4.4" transform="rotate(23 91 37)"/>
+    </g>
+  </g>
+  <path stroke="var(--lf-ink)" opacity=".72" stroke-width="2.4" d="M6 42C26 32 31 53 57 42M4 50C26 40 31 61 59 50M3 58C24 48 32 69 60 58"/>
+</svg>

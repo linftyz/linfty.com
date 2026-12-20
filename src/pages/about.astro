@@ -1,17 +1,174 @@
 ---
-import { getEntry, render } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-
-const about = await getEntry("pages", "about");
-if (!about) throw new Error("缺少 src/content/pages/about.md");
-
-const { Content } = await render(about);
 ---
 
-<BaseLayout title={about.data.title} description={about.data.description}>
-  <h1 class="sr-only">{about.data.title}</h1>
+<BaseLayout title="关于" description="关于这个网站，以及写下这些内容的我">
+  <div class="bio">
+    <header class="-mt-1.25 mb-4.75 flex items-center justify-between gap-3 max-[561px]:-mt-px max-[561px]:mb-4.25 max-[561px]:gap-1.5">
+      <div>
+        <h1 class="font-serif text-[25px] leading-[1.5] font-semibold tracking-[.04em] text-heading max-[561px]:text-[22px]">
+          你好，我是 <span>宇风</span>
+        </h1>
+        <p class="mt-1.25 text-[14px] leading-[1.75] tracking-wide text-balance text-muted-foreground max-[561px]:text-[13.5px] max-[561px]:leading-[1.65] max-[561px]:tracking-normal">
+          一名爱折腾的业余全栈开发者。
+        </p>
+      </div>
+      <img
+        src="/icons/about.svg"
+        alt=""
+        width="172"
+        height="114"
+        class="w-36.5 shrink-0 max-[561px]:w-[clamp(82px,27vw,112px)]"
+      />
+    </header>
 
-  <div class="prose">
-    <Content />
+    <p>
+      开始写博客好像已经好几年，搭建博客的各种平台和工具都折腾过。无论是
+      Wordpress、Typecho、Halo 和 Ghost 这类动态网站平台，还是 Hexo、Hugo
+      之类的静态博客生成器，甚至还尝试过自己用 Python
+      写博客，最后都是无疾而终，没留下什么像样的内容。
+    </p>
+    <p>
+      这次使用 Astro
+      开发了本站，一个极简风格的个人网站，希望能够更加专注于内容本身，留下一些真正有价值的记录。
+    </p>
+    <p>
+      在这里，主要会记录我的开发笔记、折腾记录、数字生活，以及一些优质网站和工具的分享。
+    </p>
+
+    <section class="stack">
+      <h2 id="技术栈--stack">
+        <span>技术栈</span> <small lang="en">Stack</small>
+      </h2>
+      <ul>
+        <li>主要使用 Python 和 C++</li>
+        <li>正在学习 Astro 和 Tailwind</li>
+        <li>熟练安装各种 Linux 发行版 😄</li>
+      </ul>
+    </section>
+
+    <section class="now">
+      <h2 id="近况--now">
+        <span>近况</span> <small lang="en">Now</small>
+      </h2>
+      <ul>
+        <li>
+          <span aria-hidden="true">📍</span>定居在西安，某公司搬砖中
+        </li>
+        <li>
+          <span aria-hidden="true">📚</span>啃不动了
+        </li>
+        <li>
+          <span aria-hidden="true">🎮</span>最喜欢《泰拉瑞亚》
+        </li>
+      </ul>
+    </section>
   </div>
 </BaseLayout>
+
+<style>
+  .bio > p {
+    margin-bottom: 18px;
+    font-size: 15.5px;
+    line-height: 1.9;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+  .bio > p:last-of-type {
+    text-wrap: balance;
+  }
+  section {
+    margin-top: 29px;
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--heading);
+    font: 600 19px/1.5 var(--font-serif);
+    letter-spacing: 0.04em;
+  }
+  h2 small {
+    font: 12px/1.5 var(--font-mono);
+    letter-spacing: 0.01em;
+    color: var(--muted-foreground);
+  }
+  h2::after {
+    content: "";
+    flex: 1;
+    margin-left: 3px;
+    border-top: 1px dashed var(--border-soft);
+  }
+  :is(h1, h2) span {
+    position: relative;
+    isolation: isolate;
+  }
+  :is(h1, h2) span::before {
+    content: "";
+    position: absolute;
+    inset: auto -4px 0;
+    height: 10px;
+    z-index: -1;
+    background: light-dark(#ffda7a, #946b2e);
+    opacity: 0.85;
+    clip-path: polygon(2% 34%, 42% 11%, 96% 18%, 99% 77%, 57% 78%, 5% 100%);
+  }
+  .stack h2 span::before {
+    background: light-dark(#c7dfd2, #39625b);
+  }
+  .now h2 span::before {
+    background: light-dark(#c7ddea, #435d72);
+  }
+  ul {
+    display: grid;
+    gap: 6px;
+    margin-top: 13px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .stack li::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-inline: 3px 1px;
+    border-radius: 60% 42% 55% 41%;
+    background: var(--accent);
+    opacity: 0.72;
+    transform: translateY(-2px) rotate(-10deg);
+  }
+  .now li span {
+    min-width: 19px;
+    font-size: 14px;
+    text-align: center;
+  }
+  .bio + :global(footer) {
+    margin-top: 40px;
+  }
+  @media (max-width: 560px) {
+    .bio > p {
+      margin-bottom: 16px;
+      font-size: 15px;
+      line-height: 1.85;
+    }
+    section {
+      margin-top: 25px;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    ul {
+      gap: 5px;
+      margin-top: 11px;
+      font-size: 14.5px;
+    }
+    .bio + :global(footer) {
+      margin-top: 30px;
+    }
+  }
+</style>

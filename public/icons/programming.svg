@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="linfty-programming" viewBox="0 0 112 82" fill="none" stroke="var(--illustration-pen,var(--lf-pen))" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg.linfty-programming{--lf-pen:#4b433b;--lf-paper:#fffdf6;--lf-blue:#c7ddea;--lf-gold:#edaf2d}
+    @media (prefers-color-scheme:dark){svg.linfty-programming{--lf-pen:#e4ded3;--lf-paper:#373632;--lf-blue:#435d72;--lf-gold:#ffdb72}}
+  </style>
+  <g transform="rotate(4 55 41)"><path d="M20 22Q20 14 27 14L84 13Q91 13 90 22L88 57H21Z" fill="var(--illustration-blue,var(--lf-blue))"/><path d="M27 22Q27 20 31 20L81 19Q84 19 84 23L82 51 27 52Z" fill="var(--illustration-paper,var(--lf-paper))"/><path d="M44 29 36 36 44 42M64 29 73 35 65 42M58 26 51 45" stroke-width="2.8"/><path d="M20 57 88 56 101 65Q101 71 94 71L15 72Q10 72 10 66Z" fill="var(--illustration-blue,var(--lf-blue))"/><path d="M11 66 100 65m-65-4h6m5 0h5m5 0h6m5 0h6" stroke-width="1.6"/><path d="M47 66v2h16v-2"/></g><path d="m13 25-6-5m10-4-3-6M93 46l6-3" stroke-width="1.65"/><path transform="translate(92 14) scale(1)" d="M-.8-8Q0-10 .9-8Q2-2 7.7-1Q10 0 7.7 1Q2 2 .8 8Q0 10-.9 8Q-2 2-7.7 1Q-10 0-7.7-1Q-2-2-.8-8Z" stroke="none" fill="var(--illustration-gold,var(--lf-gold))"/><path transform="translate(13 47) scale(0.57)" d="M-.8-8Q0-10 .9-8Q2-2 7.7-1Q10 0 7.7 1Q2 2 .8 8Q0 10-.9 8Q-2 2-7.7 1Q-10 0-7.7-1Q-2-2-.8-8Z" stroke="none" fill="var(--illustration-gold,var(--lf-gold))"/>
+</svg>

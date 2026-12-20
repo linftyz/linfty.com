@@ -1,36 +1,52 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { themeConfig } from "@/config";
-
-const { nav } = themeConfig;
 ---
 
 <BaseLayout title="页面不存在" noindex>
-  <div class="py-10 max-[561px]:py-6">
-    <p class="m-0 font-serif text-[3.4rem] leading-none font-semibold tracking-[6px] text-heading">
-      404
-    </p>
-
-    <h1 class="mt-6 mb-3 font-serif text-[1.3rem] font-semibold tracking-[3px] text-heading">
+  <div class="lost flex flex-col items-center pt-7.25 pb-3 text-center max-[561px]:pt-6 max-[561px]:pb-0">
+    <img
+      src="/icons/404.svg"
+      alt="404"
+      width="364"
+      height="186"
+      class="h-auto w-77.5 max-w-full max-[561px]:w-63"
+    />
+    <h1 class="mt-4.75 mb-2 font-serif text-[23px] leading-[1.55] font-semibold tracking-[.055em] text-heading max-[561px]:mt-4.25 max-[561px]:text-[21px]">
       这一页不在
     </h1>
-
-    <p class="m-0 text-[.92rem] leading-[1.95] tracking-[.04em] text-muted-foreground">
-      可能是链接过期了，也可能是我把文件挪了地方。
+    <p class="text-[15px] leading-[1.85] text-balance text-muted-foreground max-[561px]:text-[14px]">
+      可能是链接过期了，
+      <br class="min-[561px]:hidden" />
+      也可能是我把文件挪了地方。
     </p>
-
-    <nav
-      class="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-dashed border-border-soft pt-7"
-      aria-label="站内导航"
+    <a
+      href="/"
+      class="group mt-4.5 inline-flex min-h-11 items-center gap-2.25 text-[15px] text-accent-strong underline decoration-border underline-offset-5 hover:decoration-accent focus-visible:decoration-accent max-[561px]:mt-3.5"
     >
-      {nav.map((item) => (
-        <a
-          href={item.href}
-          class="text-[.9rem] tracking-[2px] text-foreground transition-colors hover:text-accent"
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
+      <svg
+        aria-hidden="true"
+        width="23"
+        height="18"
+        viewBox="0 0 28 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-x-0.75"
+      >
+        <path d="M25 6Q22 14 4 10m7-7-8 7 7 7" />
+      </svg>
+      返回首页
+    </a>
   </div>
 </BaseLayout>
+
+<style>
+  .lost + :global(footer) {
+    margin-top: 38px;
+    @media (width <= 560px) {
+      margin-top: 32px;
+    }
+  }
+</style>

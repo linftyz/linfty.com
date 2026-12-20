@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="linfty-run-artalk-with-docker" viewBox="0 0 186 138" fill="none" stroke="var(--illustration-pen,var(--lf-pen))" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg.linfty-run-artalk-with-docker{--lf-pen:#4b433b;--lf-butter:#ffdc7c;--lf-mint:#c6ded2;--lf-gold:#edaf2d}
+    @media (prefers-color-scheme:dark){svg.linfty-run-artalk-with-docker{--lf-pen:#e4ded3;--lf-butter:#946b2e;--lf-mint:#39625b;--lf-gold:#ffdb72}}
+  </style>
+  <g transform="rotate(-9 77 59)"><path fill="var(--illustration-butter,var(--lf-butter))" d="M57 89Q24 85 25 56C26 31 46 20 76 20S123 36 122 57C121 80 102 90 75 90L56 103Q51 105 53 99Z"/><path d="M54 50l.6 7m15-7 .6 7" stroke-width="5"/><path d="M58 63q5 5 10 0" stroke-width="2.4"/></g><g transform="rotate(8 120 84)"><path fill="var(--illustration-mint,var(--lf-mint))" d="M115 56C142 54 161 65 159 84Q158 101 144 105L147 116Q147 120 143 118L127 110C98 113 78 104 78 84S93 58 115 56Z"/><path d="M100 83h.1m13 0h.1m13 0h.1" stroke-width="6.5"/></g><path d="M133 32l4-10m5 17 10-6M22 88l-6 4"/><g transform="translate(168 62) scale(.72)"><path d="M0 -10C2 -10 2.4 -5 5 -3.6S10 -2.4 10 0 5 2.4 3.6 5 2.3 10 0 10 -2.4 5 -5 3.6 -10 2.4 -10 0 -5 -2.4 -3.6 -5 -2 -10 0 -10Z" fill="var(--illustration-gold,var(--lf-gold))" stroke="none"/></g>
+</svg>

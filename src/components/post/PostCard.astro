@@ -1,79 +1,72 @@
 ---
 import { fullDate } from "@/lib/format";
 
-export interface PostCardProps {
+interface Props {
   title: string;
-  href: string;
+  postId: string;
+  cover?: string;
   date: Date;
   category?: string;
   categoryHref?: string;
   excerpt: string;
-  readingTime?: number;
-  cover?: string;
 }
 
-const {
-  title,
-  href,
-  date,
-  category,
-  categoryHref,
-  excerpt,
-  readingTime,
-  cover,
-} = Astro.props;
+const { title, postId, cover, date, category, categoryHref, excerpt } =
+  Astro.props;
+const href = `/posts/${postId}`;
 ---
 
-<li class="group border-b border-dashed border-border-soft py-[23px] first:pt-0">
+<li class="group border-b border-dashed border-border-soft py-[15px] first:pt-0">
   <div class="post-card">
-    <h2 class="post-title m-0 font-serif text-[1.08rem] font-semibold leading-[1.6] text-balance">
+    <h2
+      class:list={[
+        "post-title m-0 font-serif font-semibold",
+        {
+          "break-keep": title.includes(" "),
+          "text-balance": !/\w-\w/.test(title),
+        },
+      ]}
+    >
       <a
         href={href}
-        class="border-b border-border tracking-[.025em] text-heading transition-colors hover:border-accent hover:text-accent"
+        class="tracking-[.025em] text-heading transition-colors hover:text-accent"
       >
         {title}
       </a>
     </h2>
 
     {cover && (
-      <a
-        href={href}
-        tabindex="-1"
-        aria-hidden="true"
-        class="post-cover block overflow-hidden rounded-md"
-      >
-        <!-- 悬停时封面轻微放大；group 挂在 li 上，整行都会触发 -->
+      <a href={href} tabindex="-1" aria-hidden="true" class="post-cover">
         <img
           src={cover}
+          width="186"
+          height="138"
           alt=""
           loading="lazy"
           decoding="async"
-          class="aspect-[16/10] w-full rounded-md border border-border-soft object-cover saturate-[.88] transition-transform duration-500 ease-out group-hover:scale-[1.03] dark:brightness-[.82] dark:contrast-[.95]"
+          class="aspect-[186/138] w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </a>
     )}
 
-    <p class="post-excerpt m-0 text-[.91rem] leading-[1.8] text-foreground line-clamp-3 text-pretty">
+    <p class="post-excerpt m-0 leading-[1.8] text-foreground text-pretty">
       {excerpt}
     </p>
 
-    <div class="post-meta flex items-center gap-4 text-[.75rem] tracking-[.5px] text-muted-foreground">
-      <span>
-        <time datetime={date.toISOString()}>{fullDate(date)}</time>
-        {category &&
-          (categoryHref ? (
-            <a
-              href={categoryHref}
-              class="whitespace-nowrap transition-colors hover:text-accent"
-            >
-              {" · "}
+    <div class="post-meta text-muted-foreground">
+      <time datetime={date.toISOString()}>{fullDate(date)}</time>
+      {category && (
+        <>
+          <span aria-hidden="true">·</span>
+          {categoryHref ? (
+            <a href={categoryHref} class="transition-colors hover:text-accent">
               {category}
             </a>
           ) : (
-            <span class="whitespace-nowrap"> · {category}</span>
-          ))}
-        {readingTime && ` · ${readingTime} 分钟阅读`}
-      </span>
+            <span>{category}</span>
+          )}
+        </>
+      )}
     </div>
   </div>
 </li>
@@ -81,13 +74,25 @@ const {
 <style>
   .post-card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 156px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 9px;
+    overflow-wrap: anywhere;
+  }
+  .post-card:has(.post-cover) {
+    grid-template-columns: minmax(0, 1fr) 118px;
     column-gap: 20px;
   }
   .post-title {
-    grid-column: 1;
-    grid-row: 1;
-    margin-bottom: 10px;
+    font-size: 19px;
+    line-height: 1.58;
+  }
+  .post-title a {
+    text-decoration: underline 1px var(--border);
+    text-underline-offset: 4px;
+    text-decoration-skip-ink: none;
+  }
+  .post-title a:is(:hover, :focus-visible) {
+    text-decoration-color: var(--accent);
   }
   .post-cover {
     grid-column: 2;
@@ -95,36 +100,66 @@ const {
     align-self: center;
   }
   .post-excerpt {
-    grid-column: 1;
-    grid-row: 2;
+    font-size: 15px;
   }
   .post-meta {
-    grid-column: 1;
-    grid-row: 3;
-    margin-top: 7px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    letter-spacing: 0.015em;
+    font-variant-numeric: tabular-nums;
   }
-  .post-card:not(:has(.post-cover)) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  @media (max-width: 561px) {
-    .post-card {
-      grid-template-columns: minmax(0, 1fr) 96px;
-      column-gap: 12px;
-    }
+  @media (max-width: 861px) {
     .post-title {
-      grid-column: 1 / -1;
-    }
-    .post-cover {
-      grid-row: 2;
-      align-self: start;
+      font-size: 18px;
     }
     .post-excerpt {
-      grid-row: 2;
+      font-size: 14.5px;
+    }
+  }
+  @media (min-width: 561px) and (max-width: 660px) {
+    .post-card:has(.post-cover) {
+      grid-template-columns: minmax(0, 1fr) 88px;
+      column-gap: 12px;
+    }
+  }
+  @media (max-width: 560px) {
+    .post-card {
+      row-gap: 5px;
+    }
+    .post-card:has(.post-cover) {
+      grid-template-columns: minmax(0, 1fr) 68px;
+      column-gap: 11px;
+    }
+    .post-title {
+      font-size: 17.5px;
+      line-height: 1.55;
+    }
+    .post-cover {
+      grid-row: 1 / 3;
     }
     .post-meta {
-      grid-column: 1 / -1;
-      margin-top: 9px;
-      font-size: 0.78rem;
+      grid-area: 2 / 1;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    .post-excerpt {
+      grid-area: 3 / 1 / 4 / -1;
+      margin-top: 4px;
+    }
+  }
+  @media (max-width: 365px) {
+    .post-card:has(.post-cover) {
+      grid-template-columns: minmax(0, 1fr) 57px;
+      column-gap: 8px;
+    }
+    .post-title {
+      font-size: 17px;
+    }
+    .post-meta {
+      gap: 6px;
     }
   }
 </style>

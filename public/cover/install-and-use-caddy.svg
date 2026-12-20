@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="linfty-install-and-use-caddy" viewBox="0 0 186 138" fill="none" stroke="var(--illustration-pen,var(--lf-pen))" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg.linfty-install-and-use-caddy{--lf-pen:#4b433b;--lf-paper:#fffdf6;--lf-butter:#ffdc7c;--lf-sky:#c6ddec;--lf-gold:#edaf2d}
+    @media (prefers-color-scheme:dark){svg.linfty-install-and-use-caddy{--lf-pen:#e4ded3;--lf-paper:#373632;--lf-butter:#946b2e;--lf-sky:#435d72;--lf-gold:#ffdb72}}
+  </style>
+  <path fill="var(--illustration-sky,var(--lf-sky))" d="M57 87C18 92 11 47 44 44C48 12 89 4 104 34C124 24 139 38 137 53C163 56 162 84 136 86Z"/><path d="M54 53l.3 6M69 53l.3 6" stroke-width="4.7"/><path d="M42 35q4-11 14-15" stroke-width="2"/><g transform="rotate(6 117 91)"><rect x="74" y="60" width="89" height="27" rx="10" fill="var(--illustration-paper,var(--lf-paper))"/><rect x="74" y="88" width="89" height="27" rx="10" fill="var(--illustration-paper,var(--lf-paper))"/><path d="M88 74h17m-17 28h17"/><g fill="var(--illustration-butter,var(--lf-butter))" stroke-width="2"><circle cx="147" cy="74" r="4"/><circle cx="147" cy="102" r="4"/></g></g><g transform="translate(152 33) scale(.95)"><path d="M0 -10C2 -10 2.4 -5 5 -3.6S10 -2.4 10 0 5 2.4 3.6 5 2.3 10 0 10 -2.4 5 -5 3.6 -10 2.4 -10 0 -5 -2.4 -3.6 -5 -2 -10 0 -10Z" fill="var(--illustration-gold,var(--lf-gold))" stroke="none"/></g><path d="M43 99l-4 8m18-7-4 8"/>
+</svg>

@@ -35,7 +35,10 @@ const categories = defineCollection({
     name: z.string().max(32),
     slug: slug(),
     description: z.string().max(512).default(""),
-    icon: z.string().default("mdi:folder"),
+    icon: z
+      .string()
+      .regex(/^\/[^/]/, "icon 必须是站内绝对路径")
+      .optional(),
   }),
 });
 
@@ -59,12 +62,4 @@ const friends = defineCollection({
   }),
 });
 
-const pages = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-  }),
-});
-
-export const collections = { posts, categories, tags, friends, pages };
+export const collections = { posts, categories, tags, friends };

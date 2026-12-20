@@ -1,6 +1,7 @@
 ---
 import { themeConfig } from "@/config";
 import ThemeToggle from "../layout/ThemeToggle.astro";
+import BackToTop from "./BackToTop.astro";
 import Logo from "./Logo.astro";
 
 const { nav } = themeConfig;
@@ -12,7 +13,7 @@ const isCurrent = (href: string) => {
 };
 ---
 
-<aside class="sticky top-24 flex h-[calc(100vh-10rem)] flex-col items-end pt-[100px] max-[861px]:hidden">
+<aside class="sticky mt-24 flex flex-col items-end self-start max-[861px]:hidden">
   <Logo />
 
   <nav class="flex w-full flex-col items-end gap-[15px]" aria-label="主导航">
@@ -20,19 +21,55 @@ const isCurrent = (href: string) => {
       <a
         href={item.href}
         aria-current={isCurrent(item.href) ? "page" : undefined}
-        class:list={[
-          "inline-block rounded-lg py-[3px] pr-1.5 pl-3 text-[1.02rem] leading-normal tracking-[6px] transition-colors",
-          isCurrent(item.href)
-            ? "bg-accent text-background"
-            : "text-foreground hover:bg-accent/12 hover:text-accent",
-        ]}
+        class="relative isolate inline-block rounded-[3px] py-0.75 pr-1.5 pl-3 text-[1.02rem] leading-normal tracking-[6px] text-foreground transition-colors hover:text-heading focus-visible:text-heading aria-[current=page]:font-semibold aria-[current=page]:text-heading"
       >
         {item.label}
       </a>
     ))}
   </nav>
 
-  <div class="mt-auto py-[22px]">
-    <ThemeToggle />
+  <div class="mt-4 flex items-center">
+    <BackToTop variant="desktop" />
+    <ThemeToggle variant="sidebar" />
   </div>
 </aside>
+
+<style>
+  aside {
+    top: min(6rem, 100vh - 560px);
+  }
+
+  nav a::before {
+    content: "";
+    position: absolute;
+    inset: auto 1px 1px 0;
+    z-index: -1;
+    height: 14px;
+    background: light-dark(#c7dfd2, #39625b);
+    clip-path: polygon(
+      1% 26%,
+      21% 15%,
+      57% 14%,
+      94% 5%,
+      98% 36%,
+      96% 52%,
+      100% 80%,
+      67% 79%,
+      31% 89%,
+      5% 96%,
+      4% 70%,
+      1% 68%
+    );
+    opacity: 0;
+    transition: opacity 0.16s ease;
+  }
+
+  nav a:is(:hover, :focus-visible)::before {
+    opacity: 0.5;
+  }
+
+  nav a[aria-current="page"]::before {
+    background: light-dark(#ffda7a, #946b2e);
+    opacity: 0.92;
+  }
+</style>

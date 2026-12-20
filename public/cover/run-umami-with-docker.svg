@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="linfty-run-umami-with-docker" viewBox="0 0 186 138" fill="none" stroke="var(--illustration-pen,var(--lf-pen))" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg.linfty-run-umami-with-docker{--lf-pen:#4b433b;--lf-paper:#fffdf6;--lf-butter:#ffdc7c;--lf-mint:#c6ded2}
+    @media (prefers-color-scheme:dark){svg.linfty-run-umami-with-docker{--lf-pen:#e4ded3;--lf-paper:#373632;--lf-butter:#946b2e;--lf-mint:#39625b}}
+  </style>
+  <g transform="rotate(-5 93 72)"><path fill="var(--illustration-paper,var(--lf-paper))" d="M28 24Q24 24 24 32L25 97Q25 108 35 108L148 109Q159 109 159 98L158 35Q158 25 150 25Z"/><path d="M25 43h133"/><path stroke-width="4.4" d="M36 34h.1m9 0h.1m9 0h.1"/><path fill="var(--illustration-mint,var(--lf-mint))" stroke="none" d="M36 91Q53 85 66 70T92 74T118 69L145 51V98H36Z"/><path d="M36 91C54 87 61 62 75 65S90 88 107 78L145 51" stroke-width="3.5"/><path d="M48 77l10-12m45 25 13-9" stroke-width="1.7"/><path fill="var(--illustration-butter,var(--lf-butter))" d="M141 31Q144 26 146 33L151 44L164 49Q170 52 164 55L151 60L146 72Q143 78 140 71L135 60L123 55Q117 52 123 49L135 44Z"/></g><path d="M163 21l7-7m-1 18 9-1M13 84l-4 6"/>
+</svg>

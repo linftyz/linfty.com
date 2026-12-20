@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="linfty-pattern-craft" viewBox="0 0 186 138" fill="none" stroke="var(--illustration-pen,var(--lf-pen))" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg.linfty-pattern-craft{--lf-pen:#4b433b;--lf-paper:#fffdf6;--lf-butter:#ffdc7c;--lf-mint:#c6ded2;--lf-sky:#c6ddec}
+    @media (prefers-color-scheme:dark){svg.linfty-pattern-craft{--lf-pen:#e4ded3;--lf-paper:#373632;--lf-butter:#946b2e;--lf-mint:#39625b;--lf-sky:#435d72}}
+  </style>
+  <g transform="rotate(10 92 66)"><rect x="53" y="25" width="86" height="86" rx="16" fill="var(--illustration-paper,var(--lf-paper))"/><path d="M96 25v86M53 68h86"/><circle cx="74" cy="46" r="13" fill="var(--illustration-mint,var(--lf-mint))"/><circle cx="117" cy="89" r="13" fill="var(--illustration-butter,var(--lf-butter))"/><path d="M60 89l14-14 14 14-14 14Zm44-43 13-13 14 13-14 14Z" fill="var(--illustration-sky,var(--lf-sky))"/></g>
+</svg>

@@ -10,53 +10,40 @@ import { ARTALK_SERVER } from "astro:env/client";
       import Artalk from "artalk";
       import { themeConfig } from "@/config";
 
-      let instance = null;
+      const isDark = () => document.documentElement.classList.contains("dark");
 
-      async function mount() {
-        const el = document.querySelector("#atk-comments");
+      document.addEventListener("astro:page-load", async () => {
+        const el = document.getElementById("atk-comments");
+        if (!el?.dataset.server) return;
 
-        // 离开了带评论的页面：销毁实例，停掉它的轮询和监听
-        if (!el) {
-          if (instance) {
-            instance.destroy();
-            instance = null;
-          }
-          return;
-        }
-
-        // 在不同文章间切换：更新 pageKey / pageTitle 后重载列表即可
-        if (instance) {
-          instance.update({
-            pageKey: location.pathname,
-            pageTitle: document.title,
-          });
-          instance.reload();
-          instance.setDarkMode(
-            document.documentElement.classList.contains("dark"),
-          );
-          return;
-        }
-
-        // CSS 动态加载：env 未配置时页面零引用，不加载任何 artalk 资源
         await import("artalk/dist/Artalk.css");
+        if (!el.isConnected) return;
 
-        // 服务地址从容器属性读：客户端脚本里 astro:env / import.meta.env
-        // 在构建后都不会内联（实测是未定义引用），走 DOM 最可靠
-        instance = Artalk.init({
-          el: "#atk-comments",
+        const instance = Artalk.init({
+          el,
           server: el.dataset.server,
           site: themeConfig.site.title,
           pageTitle: document.title,
           pageKey: location.pathname,
+          darkMode: isDark(),
         });
 
-        // 站内主题切换时同步 Artalk 的暗色状态
-        instance.setDarkMode(
-          document.documentElement.classList.contains("dark"),
-        );
-      }
+        function syncTheme() {
+          const dark = isDark();
+          if (instance.getConf().darkMode !== dark) instance.setDarkMode(dark);
+        }
 
-      document.addEventListener("astro:page-load", mount);
+        instance.on("mounted", syncTheme);
+        document.addEventListener("theme-change", syncTheme);
+        document.addEventListener(
+          "astro:before-swap",
+          () => {
+            document.removeEventListener("theme-change", syncTheme);
+            instance.destroy();
+          },
+          { once: true },
+        );
+      });
     </script>
 
     <style is:global>
